@@ -1,0 +1,3719 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,hmargin=26mm,vmargin=24mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\Disc}{\operatorname{disc}}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\E}{\mathbb E}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\cL}{\mathcal L}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\wid}{\mathcal M}
+\numberwithin{equation}{section}
+\setlength{\emergencystretch}{1.5em}
+\allowdisplaybreaks[1]
+\raggedbottom
+\newcommand{\Ai}{\operatorname{Ai}}
+\newcommand{\He}{\operatorname{He}}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\cF}{\mathcal F}
+\newcommand{\cG}{\mathcal G}
+\newcommand{\PF}{\mathrm{PF}}
+\newcommand{\dd}{\mathrm d}
+\title{\bfseries The first loss of total positivity for the\\
+reduced binomial discriminant}
+\author{}
+\date{27 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+For the coefficients of the reduced binomial discriminant, let
+$R_n$ be the largest order through which all Toeplitz minors
+are nonnegative. We determine $R_n$ up to rounding, with a
+vanishing error inside the integer part. The leading coefficient
+is $0.1220983488\ldots$. The first corrections have orders
+$\sqrt n$, $n^{1/3}$ and $\log n$. The first complex collision of
+the Pearcey integral determines the leading coefficient and the
+largest zero of the Airy function determines the cubic-root term.
+The sequence eventually has constant runs of lengths eight or
+nine. We give an asymptotic count of the rounding exceptions
+to a fixed-coefficient approximation. We identify the location and width of the first interval
+of negative consecutive minors, and the distribution of such
+intervals over a range of linear orders. The proof uses an
+analytic change of variables for a matrix integral and a signed
+estimate for the product of two characteristic polynomials
+at the spectral edge.
+\end{abstract}
+
+\section{Results}
+
+Put $N=\binom n2$, $L=\binom n3$ and
+\[
+ F_n(X,q)=\sum_{k=0}^n\binom nk q^{\binom k2}X^k,\qquad
+ P(q)=\frac{\Disc_X F_n(X,q)}{n^n q^{2L}(1-q)^N}
+      =\sum_{j=0}^L d_jq^j.
+\]
+Use $d_j=0$ off $[0,L]$. A sequence is $\PF_r$ if all minors of
+$(d_{b-a})_{a,b\in\mathbb Z}$ through size $r$ are nonnegative,
+with both sets of indices in increasing order. Let $R_n$ be the
+largest such $r$, allowing infinity. A minor is admissible when
+all its diagonal index differences belong to $[0,L]$.
+An inadmissible minor is zero, since every permutation must
+then use a zero entry. Write
+\[
+    \Delta_r(j)=\det(d_{j+a-b})_{0\le a,b<r}
+\]
+for the consecutive minors. Throughout, assertions about orders,
+positivity and rounding are for sufficiently large $n$ unless
+otherwise specified.
+
+Define the critical function
+\[
+ \cF(z,\omega)=\sqrt{2/\pi}\int_\R
+                 e^{-4y^4/3+zy^2/2+i\omega y}\,\dd y.
+\]
+Write $z_*=x_*+iy_*$ for the first upper half-plane collision
+parameter. Thus $\cF(z_*,0)=0$, $y_*>0$ and the only common
+zeros of $\cF,\cF_\omega$ with $|\Im z|\le y_*$ are
+$(z_*,0),(\bar z_*,0)$. Denote the next positive height by
+$y_\diamond$. These specifications and enclosures are recalled
+in Section~\ref{sec:critical}.
+
+Write $T(s)=\log P(e^s)$, and let
+\[
+ V=\lim_{n\to\infty}n^{-4}T''(4/n),\qquad
+ V_1=\lim_{n\to\infty}n^{-5}T'''(4/n),\qquad
+ \zeta=\max\{u\in\R: \Ai(u)=0\}.
+\]
+In particular $\zeta<0$. Define
+\begin{align}
+ A&=\frac{V y_*^2}{4},\qquad
+ B=\frac{x_*y_*^2}{4}(V_1+3V/5),\qquad
+ A_\diamond=\frac{V y_\diamond^2}{4},\label{eq:AB}\\
+ C&=\frac{\sqrt3\,y_*^2}{4096\pi}
+                (3x_*^2-3y_*^2/4+8).\label{eq:C}
+\end{align}
+The constant $D$ in the next theorem is specified by a fixed
+integral of a regular logarithmic derivative in \eqref{eq:D}.
+Letters denoting these constants are also used locally for
+bounds and contour parameters. We use $\rho_*=A$ in the proofs.
+
+\begin{theorem}\label{th:integer}
+Put
+\begin{align}
+ s(n)={}& A n+B\sqrt n-\zeta A^{1/3}n^{1/3}+C\log n+D\notag\\
+        &-\frac{\zeta B}{3 A^{2/3}} n^{-1/6}
+             +\frac{2\zeta^2}{15 A^{1/3}} n^{-1/3} .\label{eq:mainseq}
+\end{align}
+Then
+\[
+         R_n=\left\lfloor s(n)+O(n^{-1/2}\log n)\right\rfloor .
+\]
+The coefficients satisfy
+\[
+ A=0.12209834880\ldots,\qquad B=0.9596738003\ldots,\qquad
+ C=0.8077577429\ldots .
+\]
+More terms with fixed coefficients through $n^{-5/6}$ and
+remainder $O(n^{-1}\log n)$ are given in \eqref{eq:expanded}.
+There is also a finite-$n$ expression $S_n$, given by
+\eqref{eq:moments}--\eqref{eq:S} using two arcsine averages
+and the nearby zero of a one-variable polynomial, for which
+\[
+ R_n=\left\lfloor S_n+
+    \frac{3\zeta^3/175-9/560}{H_n}
+    +O(n^{-4/3}\log n)\right\rfloor .
+\]
+\end{theorem}
+
+The errors are inside the floor. In particular an integer within
+the uncertainty interval can lead to either of two answers.
+The interval size is asymptotic, with no explicit starting degree.
+The proof gives strict positivity of all admissible minors up
+to the lower endpoint of the refined interval.
+
+Put
+\begin{equation}\label{eq:round-coefficient}
+ E=\frac{3\sqrt3\, x_*y_*^2}{81920\pi}
+         (3y_*^2-2x_*^2-16)=0.4075528649\ldots .
+\end{equation}
+
+\begin{corollary}\label{cor:steps}
+Eventually $R_{n+1}-R_n\in\{0,1\}$. Each sufficiently large
+integer occurs either eight or nine times. The proportions of
+these two run lengths, counted by runs, tend respectively to
+$9-1/A$ and $1/A-8$. Eventually
+$R_n-\lfloor s(n)\rfloor\in\{0,1\}$, with
+\[
+ \#\{n\le X:R_n\ne\lfloor s(n)\rfloor\}
+      =2E\sqrt X\log X+o(\sqrt{X\log X}).
+\]
+The number of exceptions to
+$R_n=\lfloor s(n)+E n^{-1/2}\log n\rfloor$ is $O(\sqrt X)$.
+For any fixed number
+of successive increments, their limiting joint law is that of
+\[
+   \lfloor U+(j+1)A\rfloor-\lfloor U+jA\rfloor,\qquad
+            j=0,1,\ldots ,
+\]
+with a single uniform $U$ on $[0,1]$.
+\end{corollary}
+
+The next result describes which consecutive minors have changed
+sign. Write $M_{n,r}=\#\{0\le j\le L: \Delta_r(j)<0\}$ and
+$[x]_+=\max\{x,0\}$. A block means an interval of integer indices,
+possibly empty. The center $J_{n,r}$ is a real number defined
+in Section~\ref{sec:tune} by a real tilt and a scalar equation.
+Write $j_{n,r}$ for a nearest integer to it, breaking ties downwards.
+
+\begin{theorem}\label{th:block}
+Restrict all index sets to $0\le j\le L$. In either of the
+following ranges the negative indices form one block, the
+nonpositive indices form one block, and at most two minors
+are zero. Every nonpositive index has $|j-J_{n,r}|=O(n^{3/2})$.
+\begin{enumerate}
+\item For $\lambda=r-S_n$ bounded, uniformly over each fixed
+bound,
+\[
+    \frac{M_{n,r}}{n^{3/2}}
+       =\frac4{y_*}\sqrt{[\lambda(1-\lambda)]_+}+o(1).
+\]
+At $r=R_n+1$ the left side converges in distribution, as
+$n$ ranges uniformly up to $X\to\infty$, to
+$4\sqrt{U(1-U)}/y_*$. Finitely many undefined cases may be omitted.
+\item Let $I$ be a compact interval of positive length in
+$(A,A_\diamond)$. If $\rho=r/n\in I$ put
+$\theta_0=\arccos\sqrt{A/\rho}$ and
+$\gamma=\sqrt{\rho/V}$. There is an explicit phase
+$\Psi_n(r)$, given in \eqref{eq:phase}, such that uniformly
+\[
+  \frac{M_{n,r}}{n^{3/2}}
+    =\frac{2}{\gamma\sin\theta_0}
+        \operatorname{arsinh}\sqrt{\left[
+        \frac{-\cos\Psi_n(r)\cos(\Psi_n(r)+\theta_0)}
+                           {\cos\theta_0}\right]_+}+o(1).
+\]
+The pairs $(r/n,\Psi_n(r)\bmod\pi)$ with weight $1/n$
+converge to $\dd\rho\,\dd\psi/\pi$ on $I\times[0,\pi)$.
+In particular
+\begin{equation}\label{eq:freq}
+ \lim_{n\to\infty}\frac1n\#\{r:r/n\in I,\ M_{n,r}>0\}
+       =\frac1\pi\int_I\arccos\sqrt{A/\rho}\,\dd\rho .
+\end{equation}
+The same limit holds if the test is just
+$\Delta_r(j_{n,r})<0$.
+\end{enumerate}
+\end{theorem}
+
+If the predicted scaled length is bounded away from zero, each endpoint
+differs from $J_{n,r}$ plus or minus half the length by
+$o(n^{3/2})$. In part 2 the frequency is strictly between zero
+and one. Failure of $\PF_r$ can persist even at orders with no
+negative consecutive minor of exactly that size.
+
+
+\subsection{Background and proof strategy}
+
+Sokal \cite[slides 32--34]{Sokal} asked for positivity and
+strict log-concavity of the coefficients of the reduced
+discriminant $J_n=n^nP$. Positivity and an array formula are
+proved in \cite{Pos}. The earlier paper \cite{Minors}, denoted
+by [M], proves $cn\le R_n\le Cn$ for large $n$ and in
+particular gives the sufficiently large degree case of the
+second question. Here we determine the sharp transition,
+including the rounding and the signs just beyond it. As in
+[M], the assertions are asymptotic. Strict log-concavity in
+every degree and Hankel minors relating different degrees
+remain separate questions.
+
+The role of zeros in finite-order positivity goes back to
+Schoenberg \cite{Sch}. Our starting point is the Fourier
+integral for consecutive minors, as in \cite{Katkova}. Under
+exponential tilt the central integral is a perturbation of a
+Gaussian matrix integral. A disk of analyticity of the
+logarithm just larger than the entire semicircle support will
+suffice. We extend the contour argument of [M], related to
+one-variable free transport \cite{GS}, to reach that radius.
+This locates the only tilt at which positivity can first fail.
+The relevant zero of the transform is a Fisher zero at the
+Curie--Weiss transition. For the underlying polynomials and
+their critical limit see \cite{Kab,LHW,SZ}, and for the first
+collision see Schubr \cite{Schubr15}.
+
+The new difficulty at the threshold is a cancellation. After
+the first conjugate pair is removed from the analytic potential,
+its contribution to the integral is the product of two
+characteristic polynomials. Orthogonal polynomial formulas for
+these averages are classical \cite{BH}. We must estimate a
+perturbed \emph{signed} average even when the main expression
+is small compared with its absolute integral. Section~\ref{sec:signed}
+resolves this by expansion in orthogonal polynomials of the
+matrix entries and estimates for high Gaussian derivatives.
+This yields the product of adjacent Hermite polynomials with
+an error controlled on the scale of their nearby zeros.
+The Airy approximation of individual Hermite polynomials is
+classical \cite{DLMF}. We include the needed expansions for
+complex arguments. A final issue is that an interval of
+negative signs can lie almost exactly between two integers in
+the order variable. A small independent binomial convolution
+handles such coincidences for the upper bound.
+
+\paragraph{Dependencies.}
+We use [M] for the real zero flow and its gap estimates
+(Sections 4 and 5), noncritical zero-free disks and the variance
+and Fourier bounds (Sections 3, 4, 8 and 9), the two ends of the
+coefficient range (Section 10), the Gaussian matrix preliminaries
+(Section 11) and the passage from consecutive minors to the full
+band (Section 13). We use the critical determinant asymptotics
+of \cite{Divisor}, abbreviated [G], and the certified strip of
+\cite{Levels}, abbreviated [L]. The contour, signed comparison,
+and conversion from the edge location to the integer order are
+proved below. The numerical constants in \eqref{eq:AB}--\eqref{eq:C}
+can be obtained without evaluating the limiting determinant.
+
+\section{A periodic collision bound}\label{sec:periodic}
+This argument extends the covariance identity of Schubr
+\cite[Lemma 6.1 and Theorem 6.2]{Schubr15} to two periodic families
+of zeros. We include the summation details since the second family
+has nonreal zeros.
+
+Let $q$ be either
+\[
+  \prod_{j=1}^n 2\sin((x-x_j)/2)
+   \qquad\text{or}\qquad
+  \prod_{j=1}^n 2\sinh((x-x_j)/2),
+       \qquad x_1<\cdots<x_n.
+\]
+In the first case assume $x_n-x_1<2\pi$. Denote these cases by
+the circle and the line, respectively. Put
+\[
+  H_h=\exp(-h\partial_x^2/2),\qquad
+  w_j=\frac{q''(x_j)}{2q'(x_j)} .
+\]
+Thus $w_j$ is the velocity of $x_j$ under this flow at time zero.
+On the circle use $x_{n+1}=x_1+2\pi$, $w_{n+1}=w_1$, and set
+\[
+           m=\max_{1\le j\le n}\frac{w_j-w_{j+1}}{x_{j+1}-x_j}.
+\]
+On the line suppose $x_{j+1}-x_j\ge\tau$, $0<\tau\le1$,
+and $w_j$ nondecreasing.
+
+\begin{lemma}\label{lem:periodic}
+If $h\ne0$ and $H_h q$ has a multiple zero, then
+\[
+ \Re(1/h)<m\quad\text{on the circle},\qquad
+ \Re(1/h)\le C\tau^{-1}\log(2n)\quad\text{on the line}.
+\]
+Here $C$ is absolute.
+\end{lemma}
+
+\begin{proof}
+Index the full zero set by $a=(j,k)$, $1\le j\le n$, $k\in\mathbb Z$,
+and put $X_a=x_j+Pk$, $w_a=w_j$, where $P=2\pi$ on the circle
+and $P=2\pi i$ on the line. For $q_a(x)=q(x)/(x-X_a)$,
+the partial fractions of the cotangent or hyperbolic cotangent give
+\[
+ q'=\sum_a^{\rm sym}q_a,\qquad
+ q_a'=w_a q_a+\sum_{b\ne a}\frac{q_b}{X_b-X_a}.
+\]
+For the second identity use
+$q_a'=\sum_{b\ne a}^{\rm sym}(q_b-q_a)/(X_b-X_a)$ and take the
+regular part of $q'/q$ at $X_a$. Symmetric summation uses $|k|\le L$
+followed by $L\to\infty$.
+
+Let $z$ have multiplicity $d\ge2$ in $H_h q$. Put
+$\ell_a=(H_h q_a)(z)$. On entire functions of exponential type
+we may apply $H_h$ by taking the Gaussian average at
+$z+i\sqrt h\,G$ for a real standard normal $G$. Indeed the Taylor
+series under this average is absolutely integrable by Cauchy's
+estimate on a circle of twice the displacement, and Gaussian
+moments give the stated operator. All $q_a(x)$ are bounded by
+$C e^{C|x|}$ uniformly in $a$, by cancellation at $X_a$ when
+$|x-X_a|\le1$. The constants here may depend on $q$. For
+$|k|>C(1+|x|)$, the two terms at $k,-k$ in the first sum together
+are bounded by $C(1+|x|)e^{C|x|}/k^2$. The second sum has an
+absolutely convergent tail with the same kind of bound for
+fixed $a$. The other $O(1+|x|)$ terms are harmless. Hence the
+identities can be averaged term by term.
+
+The commutation rule $H_h(xf)=(x-h\partial_x)H_h f$
+and the finite expansion
+\[
+ q_a(x)=-\sum_{j=0}^{d+1}\frac{x^j q(x)}{X_a^{j+1}}
+          +\frac{x^{d+2}q_a(x)}{X_a^{d+2}}
+\]
+give, as $|X_a|\to\infty$,
+\[
+ \ell_a=-\frac{(-h)^d (H_h q)^{(d)}(z)}{X_a^{d+1}}
+                 +O(|X_a|^{-d-2}).
+\]
+In particular the vector is nonzero, and $\sum_a(1+|X_a|)|\ell_a|$
+is finite. Normalize it to $\sum_a|\ell_a|^2=1$. From the two
+partial fraction identities and $q=(x-X_a)q_a$ we have
+\begin{equation}\label{eq:periodic-vector}
+ \sum_a\ell_a=0,\qquad
+ \frac{z-X_a}{h}\ell_a=w_a\ell_a+
+                        \sum_{b\ne a}\frac{\ell_b}{X_b-X_a}.
+\end{equation}
+Let $\pi_a=|\ell_a|^2$, $\mu=\sum_a\pi_a X_a$,
+$V=\sum_a\pi_a|X_a-\mu|^2>0$. Multiply the last identity by
+$\overline{(X_a-\mu)\ell_a}$, sum and take real parts. All double
+sums converge absolutely since the points have positive minimum
+separation for fixed $q$. This yields
+\begin{align*}
+ -V\Re(1/h)&=\operatorname{Cov}_{\pi}(\Re X,w)+S,\\
+ S&=\Re\sum_{a\ne b}
+            \frac{\overline{(X_a-\mu)\ell_a}\,\ell_b}{X_b-X_a}.
+\end{align*}
+On the circle all poles are real. Pairing the two orders gives
+$S=(1-|\sum_a\ell_a|^2)/2=1/2$.
+Every divided difference of the periodically extended velocities
+is at least $-m$, so the covariance is at least $-mV$.
+This proves the strict inequality on the circle.
+
+On the line the covariance is nonnegative. We show
+$S\ge 1/2-CUV$, where $U=\tau^{-1}\log(2n)$.
+Write $A_k$ for the horizontal row at height $2\pi k$.
+For a point $y$ of the plane let $A(y)$ be one of its nearest
+rows. The separation of the real coordinates gives
+\begin{equation}\label{eq:periodic-tail}
+ \sum_{a\notin A(y)}|X_a-y|^{-2}
+      \le C\sum_{j=1}^n(1+|x_j-\Re y|)^{-1}\le C U .
+\end{equation}
+Indeed the other row heights are at distances at least
+$\pi,\pi,3\pi,3\pi,\ldots$ in increasing order. Sum first in
+height and then compare the ordered real distances with
+multiples of $\tau$. Let $A=A(\mu)$, $T=A^c$ and $Y$ be the
+point of $A$'s horizontal line with real part $\Re\mu$.
+By Cauchy--Schwarz and \eqref{eq:periodic-tail},
+\[
+ L_T:=\sum_{a\in T}|\ell_a|\le C\sqrt{UV},
+       \qquad \Big|\sum_{a\in A}\ell_a\Big|\le L_T .
+\]
+
+Consider first the terms in $S$ from different rows.
+All terms with $b\in T$ together cost at most
+\[
+ \sum_{b\in T}|\ell_b|
+      \sum_{a\notin A(X_b)}\frac{|X_a-\mu|\,|\ell_a|}{|X_b-X_a|}
+                     \le C L_T\sqrt{UV}
+\]
+by \eqref{eq:periodic-tail}. In the remaining terms $a\in T$,
+$b\in A$. Since $|X_a-\mu|\le 2|X_a-Y|$, subtraction of
+$1/(Y-X_a)$ gives
+\begin{align*}
+ |X_a-\mu|\left|\sum_{b\in A}\frac{\ell_b}{X_b-X_a}\right|
+ &\le 2L_T+2\sum_{b\in A}\frac{|Y-X_b|\,|\ell_b|}{|X_b-X_a|}\\
+ &\le 2L_T+C\sqrt{UV},
+\end{align*}
+where $|Y-X_b|\le|\mu-X_b|$. Thus all cross-row terms cost
+$O(UV)$.
+
+For terms in row $A_k$, put $d_k=2\pi k-\Im\mu$.
+The real-coordinate part of the numerator, paired and summed
+over all rows, contributes
+\[
+             \frac12-\frac12\sum_k
+                \left|\sum_{a\in A_k}\ell_a\right|^2
+                          \ge\frac12-L_T^2 .
+\]
+The remaining part in this row has absolute value at most
+$C U |d_k|\sum_{a\in A_k}\pi_a$, by the row sums of
+$1/|x_i-x_j|$ off the diagonal. Finally
+\[
+ \sum_k |d_k|\sum_{a\in A_k}\pi_a
+    \le\sum_{a,b}\pi_a\pi_b|\Im(X_a-X_b)|
+    \le \frac{1}{2\pi}\sum_{a,b}\pi_a\pi_b|\Im(X_a-X_b)|^2
+    \le V/\pi .
+\]
+This proves the asserted bound on $S$ and finishes the proof.
+\end{proof}
+
+\paragraph{Application to the centered polynomials.}
+After removal of a nonzero scalar the trigonometric polynomial
+\[
+ \sum_{j=0}^n(-1)^j\binom nj
+       \exp\!\left(\frac{s}{2}(j-n/2)^2+i(j-n/2)x\right)
+\]
+evolves by $H_h$ from $s$ to $s+h$. Replacing $s$ by $-t$
+and $ix$ by $x$ gives the hyperbolic polynomial evolving by
+$H_h$ from $t$ to $t+h$. At real positive base times these
+functions are nonzero multiples of the corresponding products,
+by their roots in [M, Section 4]. Exponentiation is locally
+biholomorphic, so a collision of polynomial roots at the
+translated parameter is a multiple zero of the transformed
+product at some finite $z$.
+
+Given $s+iv$ in the two ranges of [M, Section 7] with $v\ne0$
+and $|v|<|s|/2$, start at $\tau=|s|-|v|$ and use
+$h=|v|+i\operatorname{sgn}(s)v$. We have
+$\Re(1/h)=1/(2|v|)$. On the line [M, Section 4] gives the
+hypotheses of Lemma~\ref{lem:periodic}. This excludes collisions for
+$|v|\le c |s|/\log(2n)$, in particular for any fixed multiple of
+$|s|/\sqrt n$ for large $n$. On the circle [M, Section 5] gives
+$m\le C n^{3/2}$, excluding collisions for $|v|\le c n^{-3/2}$.
+When $\sqrt n\,|ns-4|\to\infty$ and $|v|\le A n^{-3/2}$ with
+fixed $A$, the same divergence holds at $\tau$. In that case
+$m=o(n^{3/2})$. Indeed at any index with $M_i\to\infty$ this
+follows from the bound $C M_i^{-1/2+1/200}$ on the normalized
+slope. At bounded $M_i$ we must have $t=n\tau<4$ eventually and
+$b=\sqrt{4/t-1}\gg n^{-1/4}$ with the ratio tending to infinity.
+Then for $p=\rho_i$ one has $np^3(p+b)\asymp M_i$, $p/b=o(1)$
+and $\sqrt n J(p)=\sqrt{np^3(p+b)(p+b)/p}\to\infty$.
+The slope bound $C n/J(p)$ for bounded $M_i$ before the last
+simplification in [M, Section 5] now suffices. This proves the
+enlarged vertical exclusions away from the critical window.
+
+
+\begin{corollary}\label{lem:escape}
+Take any sequence of interior tilts $s$ with
+$k=\min(T'(s),L-T'(s))\ge c_*N$ for a fixed $c_*>0$,
+and set $\sigma^2=T''(s)$. If $\sqrt n\,|ns-4|\to\infty$,
+then for each fixed $D>0$ and all sufficiently large $n$ along
+the sequence,
+\[
+            P(\exp(s+z/\sigma))\ne0\qquad(|z|\le D\sqrt n).
+\]
+\end{corollary}
+
+\begin{proof}
+For $|s|\ge1/2$, for $|ns|$ sufficiently small and for $ns$
+sufficiently large positive this follows from the larger disks
+in Sections 3, 4 and 8 of [M], as in its Section 9.
+Indeed $|s|=O_{c_*}(1)$ and
+$\sigma\asymp_{c_*} n/(|s|+1/n)$. On the remaining compact
+positive range of $ns$, the translated argument differs from
+$s$ by $O_D(n^{-3/2})$. For negative $s$ with $-ns$ bounded
+below away from zero the shift is $O_D(|s|/\sqrt n)$.
+Apply the preceding vertical exclusions at the translated
+real part, enlarging the real ranges by fixed amounts as needed.
+In the circle case the divergence assumption persists there.
+On the real axis positivity is already known.
+\end{proof}
+
+
+\section{The first collision and the regular logarithm}
+\label{sec:critical}
+
+We record the precise input from the critical limit [G].
+Write $D_n(Z)=P(\exp(4/n+Z/n^{3/2}))$. In the notation of
+\cite{Schubr15,Levels} the parameters of the standard integral
+with exponent $-x^4/4+a x^2/2+iwx$ are
+\[
+           a=\sqrt3 Z/4,\qquad w=(3/16)^{1/4}\omega .
+\]
+By \cite[Theorem 5.9]{Schubr15} the nearest collision is at
+zero field, at $a=a_*$ and its conjugate, with no others up to
+$|\Im a|\le3.27$. We use the independent integer certificate
+\cite[Theorem 1]{Levels}, also denoted by [L], to include the
+next level. Its enclosures have radius $10^{-14}$ and centers
+\begin{align*}
+  a_*^{\rm cen}&=2.985194821693937+3.206091784831850\,i,\\
+  a_\diamond^{\rm cen}&=3.827447105799947+4.005701315943402\,i,
+\end{align*}
+where the second enclosure is for $a_\diamond$. This parameter
+has two fields, opposite and nonzero. Thus $z_*=4a_*/\sqrt3$,
+$y_\diamond=4\Im a_\diamond/\sqrt3$. The first-level theorem
+alone suffices for Theorem~\ref{th:integer}, the corollary and
+part 1 of Theorem~\ref{th:block}.
+
+In [G, Theorems 1.1 and 1.2], $D_n$ times a nowhere vanishing
+factor converges locally uniformly to an entire function $\cG$.
+Its zeros are the collision parameters counted once per distinct
+field. More precisely, for some real affine polynomials $l_n$,
+\begin{equation}\label{eq:product}
+ D_n(Z)=\exp\{l_n(Z)+n V Z^2/2+\sqrt n\, V_1 Z^3/6+
+                        c(Z^4+16Z^2)\log n\}\cG_n(Z),
+ \qquad \cG_n\to\cG ,
+\end{equation}
+where $c=\sqrt3/(4096\pi)$. Here $V,V_1$ are $A_2,A_3$
+of [G], and $\cG$ uses the finite parts from [G, (1.6)]
+or any fixed change of the affine terms. Positivity of $V$
+also follows from [M, Section 9]. By the simple zeros of
+$\cG$ at $z_*$ and $\bar z_*$, there is a unique zero $z_n=x_n+iy_n\to z_*$ of
+$D_n$ near $z_*$ for large $n$. The functions
+\[
+ \widehat{\cG}_n(Z)=\frac{\cG_n(Z)}{(Z-x_n)^2+y_n^2},\qquad
+ \widehat{\cG}(Z)=\frac{\cG(Z)}{(Z-x_*)^2+y_*^2}
+\]
+are entire with removable values understood. By division on
+small circles they converge locally uniformly, and the limit is
+zero-free on $|\Im Z|<y_\diamond$.
+
+Let $s_n=(4+x_n/\sqrt n)/n$ and give $X$ the law
+$\Pr(X=j)=d_j e^{s_n j}/P(e^{s_n})$. Define
+\begin{equation}\label{eq:analytic}
+ M_n(z)=\E e^{z(X-\E X)/n^{3/2}},\qquad
+ g_n(z)=\frac1n\log\frac{M_n(z)}{1+z^2/y_n^2}.
+\end{equation}
+On each closed rectangle in $|\Im z|<y_\diamond$ containing
+zero, this logarithm with $g_n(0)=0$ is analytic for large $n$,
+and $g_n(z)=Vz^2/2+O(n^{-1/2})$. Uniformly even on arbitrary
+fixed bounded sets,
+\begin{equation}\label{eq:upper}
+        \frac1n\log|M_n(z)|\le V\Re(z^2)/2+o(1).
+\end{equation}
+Both assertions follow from \eqref{eq:product}, centering at
+$x_n$ to remove affine terms. The next two refinements will
+give quantitative errors in the final formula.
+
+
+\subsection{The finite Fisher zero}\label{sec:fisher}
+
+Put
+\begin{align}
+ u_1&=3z_*^2/20-8/5,\qquad
+ u_2=171z_*^3/11200-96z_*/175,\notag\\
+ u_3&=99z_*^4/112000-33z_*^2/350+208/375,\notag\\
+ z_n&=z_*+u_1 n^{-1/2}+u_2 n^{-1}+u_3 n^{-3/2}+O(n^{-2}).
+                                                   \label{eq:fisher}
+\end{align}
+We prove this expansion. By symmetry the spatial root at zero
+is multiple whenever the centered field vanishes there. The
+finite field in [G, Section 2] is
+\[
+ \cF_n(Z,\omega)=\frac{1}{2^n n^{1/4}}
+    \sum_{j=0}^n\binom nj\exp\left\{
+      \frac{4+Z/\sqrt n}{2n}(j-n/2)^2+
+                      i\omega\,\frac{j-n/2}{n^{3/4}}\right\}.
+\]
+A zero of $\cF_n(\cdot,0)$ near $z_*$ thus gives the unique
+zero of $D_n$ there. Uniformly on compact sets in $(Z,\omega)$,
+$\cF_n$ has the expansion obtained by inserting
+\[
+   1+\eta P_1+\eta^2 P_2+\eta^3 P_3,\qquad \eta=n^{-1/2},
+\]
+in the integral for $\cF$, with error $O(\eta^4)$. Here
+\begin{align*}
+ L_1&=2y^2-32y^6/15,\qquad
+ L_2=-1/4+4y^4-32y^8/7,\\
+ L_3&=-4y^2/3+32y^6/3-512y^{10}/45,\\
+ P_1&=L_1,\qquad P_2=L_2+L_1^2/2,\qquad
+ P_3=L_3+L_1 L_2+L_1^3/6 .
+\end{align*}
+Indeed write $y=(j-n/2)/n^{3/4}$. Stirling's formula gives
+the logarithmic prefactor correction
+\[
+ -\tfrac12\log(1-4\eta y^2)
+        +\tfrac{\eta^2}{12}\big(1-4/(1-4\eta y^2)\big)+O(\eta^6).
+\]
+The entropy after the quartic contributes
+$-\sum_{j\ge3}(2y)^{2j}\eta^{j-2}/(2j(2j-1))$.
+Expanding on $|y|\le\log n$ gives the displayed polynomials
+with an integrable error bounded by
+$C\eta^4(1+|y|^{28})e^{-c y^4}$ in the integrand, uniformly
+on each fixed compact set.
+Outside this range the entropy bound of [G, Section 2] gives a
+smaller error than every power of $n^{-1}$. The shifted grid
+of mesh $n^{-3/4}$ can be replaced by the integral with the
+same accuracy by Fourier summation and repeated integration by
+parts, since every fixed derivative is uniformly integrable.
+The estimates hold also with parameter derivatives by Cauchy's
+formula.
+
+For clarity put $F(Z)=\cF(Z,0)$ and let $U_i=P_i(y)[F]$
+denote insertion of $P_i$, meaning that $y^{2j}$ acts by
+$2^j\partial_Z^j$. The equation
+\[
+                 F''=3(F+2ZF')/64
+\]
+follows by integrating a derivative. The zero $z_*$ is simple.
+The three displacements in \eqref{eq:fisher} satisfy, at $Z=z_*$,
+\begin{align*}
+ -u_1F'&=U_1,\qquad
+ -u_2F'=U_2+u_1 U_1'+u_1^2F''/2,\\
+ -u_3F'&=U_3+u_1 U_2'+u_2 U_1'+u_1^2U_1''/2
+                            +u_1u_2 F''+u_1^3 F'''/6 .
+\end{align*}
+Reducing by the differential equation gives all three
+polynomials stated there. Simplicity and the analytic error
+bound give the claimed remainder.
+
+\providecommand{\ii}{\mathrm i}
+\providecommand{\fp}{\operatorname{fp}}
+\subsection{A rate after division by the two zeros}\label{sec:rate-plus}
+
+We estimate the regular logarithm on the strip and calculate
+its first variation. Put
+\[
+ \eta=n^{-1/2},\quad u(Z)=3Z^2/20-8/5,\qquad
+ \mathcal R(Z)=\frac{3\sqrt3}{1280\pi}Z
+                     -\frac{3\sqrt3}{1024\pi}Z^3 .
+\]
+We use the abbreviations $H=(\log\widehat{\cG})''$ and
+$H^{\rm reg}_n=(\log\widehat{\cG}_n)''$ in this proof.
+
+\begin{proposition}\label{prop:rate}
+There is a fixed real polynomial $P_{\rm reg}$ of degree at most three
+such that locally uniformly in $|\Im Z|<y_\diamond$,
+\begin{equation}\label{eq:rate-plus}
+ H^{\rm reg}_n=H+\eta\log n\,\mathcal R
+      +\eta\left(P_{\rm reg}-\left(u(\log\widehat{\cG})'\right)''\right)
+                             +O(n^{-1}\log n).
+\end{equation}
+All fixed further derivatives are permitted. In particular
+the error after replacing $H^{\rm reg}_n$ by $H$ is
+$O(n^{-1/2}\log n)$, and this order is attained at every
+fixed point of the strip where $\mathcal R$ is nonzero.
+\end{proposition}
+
+\begin{proof}
+We give details of the uniformity needed to turn the dominated
+convergence in [G, Sections 5 and 6] into a rate. In this proof
+the notation for individual roots and their velocities is
+that of [G]. In particular $m=\lfloor n/2\rfloor$,
+$u_{k,n}$ are the positive angles in increasing order,
+$0\le k<m$, and
+\[
+ w_{k,n}(Z)=n^{3/4}u_{k,n}(4+Z/\sqrt n),\qquad
+ L_{j,k,n}(Z)=\partial_Z^j(w_{k,n}'(Z)^2).
+\]
+The limits use $w_k$ and $L_{j,k}$ without $n$. Fix a large
+closed rectangle inside the stated strip, symmetric about the
+real axis, containing $0,z_*,\bar z_*$ and the desired compact
+set in its interior. Denote its boundary by $\Gamma$.
+
+\paragraph{A uniform derivative in the scaling parameter.}
+For the large labels put
+\[
+ l=k+1/2,\quad p=(l/n)^{1/4},\quad
+ \delta=p^2,\quad \sigma=Z/\sqrt l,\quad t=4+\delta\sigma .
+\]
+Fix $k$ greater than a sufficiently large constant depending on
+the rectangle. We work first with $0<\delta\le\delta_0$ for a
+small absolute $\delta_0$. The scaled variable
+$U=u/p^3=w_{k,n}/l^{3/4}$ has a representation
+\begin{equation}\label{eq:U}
+ U=U_0(\delta,\sigma)+l^{-1}U_1(\delta,\sigma)
+                             +l^{-2}U_{2,l}(\delta,\sigma)
+\end{equation}
+in which $U_0,U_1$ are analytic near $(0,0)$, and $U_{2,l}$
+and its first two $\delta$ derivatives are uniformly bounded for
+$0\le\delta\le\delta_0$ and $|\sigma|\le c_0$. All bounds hold
+for each fixed order of $\sigma$ differentiation on smaller
+disks. At $\delta=0$ the representation gives $w_k/l^{3/4}$.
+
+To justify the differentiated remainder, start with the Gaussian
+integral in [G, Section 3]. With saddle variable $z=pv$ the
+scaled phase is
+\[
+ \Phi_\delta(v)=\delta^{-2}
+   \left[-\frac{\delta v^2}{2(4+\delta\sigma)}
+        +\log\cosh\left(\frac{\sqrt\delta(v+i\delta U)}2\right)\right].
+\]
+The order-$\delta$ terms cancel. On bounded sets it is analytic
+also at zero, with
+$\Phi_0=-v^4/192+\sigma v^2/32+i Uv/4$.
+The exponent is $l\Phi_\delta$. At $\sigma=\delta=0$ choose
+the positive $U$ for which the difference of the two saddle
+values divided by $2\pi i$ is one. Such $U$ is unique since
+the positive imaginary part of the right saddle value is a
+positive constant times $U^{4/3}$. Both saddles are simple
+and this phase coordinate has nonzero $U$ derivative. Work in
+a fixed small complex neighborhood of these values of $\sigma,U$.
+
+On the line $v=v_c+d r$ through the scaled saddles at $r=\pm1$
+use the two half-line integrals, split at $r=0$. The logarithms
+of $\cosh$ are taken by continuation from the scaled origin.
+This defines an interpolation for real $\delta>0$, without any
+integrality assumption on $l/\delta^2$. Only at the original
+integer values do we need the contour equality with the finite
+polynomial. The two scaled saddles, their midpoint $v_c$ and half
+difference $d$, and their derivatives remain bounded, with $d$
+close to a positive real constant. The contour avoids the zeros of
+$\cosh$ since for bounded $r$ its argument is small, and for
+large $|r|$ the real part of its argument has magnitude at least
+$c\sqrt\delta\,|r|$.
+
+On each half-line divide out the corresponding saddle exponential
+and multiply the integral by $\sqrt l$. The resulting amplitude
+has the form $B_\pm(\delta,\sigma,U)+O(l^{-1})$ with nonzero
+analytic Gaussian term and with the same error estimate after
+up to two real $\delta$ derivatives. Here and below derivatives in
+$\sigma,U$ are permitted by reducing the complex neighborhood.
+Indeed near either saddle the phase difference has a quadratic
+zero and uniformly negative real curvature in the line coordinate.
+The integral on a fixed short segment there admits this expansion
+also for small complex $\delta$, by Gaussian scaling and the
+vanishing of the odd term, so its error can be differentiated by
+Cauchy's estimate.
+
+Off these segments, [G, Lemma 3.1] gives a drop of at least a
+constant on bounded portions of the respective half-lines and
+at least $c r^2$ for $|r|$ large, in the scaled phase. The same
+estimates use only its real part and hold along the real
+$\delta$ interpolation. The first two $\delta$ derivatives of the phase
+difference on the line are $O((1+|r|)^6)$ and $O((1+|r|)^8)$,
+respectively. For small
+$\sqrt\delta(1+|r|)$ this follows by expanding the even series
+of $\log\cosh$ through degree eight, bounding its remaining terms
+and their derivatives by a geometric series. Otherwise use
+$\delta^{-1}\le C(1+|r|)^2$, bounded $\tanh$ and $\operatorname{sech}^2$, and
+$|\log\cosh|\le C(1+\sqrt\delta\,|r|)$ there, using the appropriate
+linear exponential on each far ray. The loss absorbs both the factor
+$C(1+l)^2(1+|r|)^{12}$ from differentiating the exponential
+and the derivatives of the direction of the line. Thus the differentiated
+off-segment contribution is exponentially small in $l$,
+uniformly down to zero by dominated convergence.
+
+Writing $\Phi_\pm$ for the saddle values and $B_{\pm,l}$ for
+the exact amplitudes, the equation for this label becomes
+\[
+  \frac{\Phi_+-\Phi_-}{2\pi i}
+    +\frac{\log B_{+,l}-\log B_{-,l}}{2\pi i l}=1
+\]
+with the log branches fixed on the real ray at $\sigma=0$
+as in [G, Section 3] and then continued. The half-integer
+$l$ makes the two contributions opposite after exponentiation.
+The uniform implicit function theorem gives \eqref{eq:U} by
+expansion through order $l^{-1}$, including the differentiated
+error. More explicitly the leading solution inverts the first
+term alone and the first correction divides the negative
+Gaussian log ratio, scaled by $2\pi i$, by the $U$ derivative
+of that first term. Substitution leaves a $C^2$ error of
+order $l^{-2}$ in $\delta$, and implicit differentiation gives
+the same bound for the solution error. By [G, Proposition 3.2]
+this is the specified label at finite $n$. Sending $n\to\infty$
+for fixed $k$ identifies the value at $\delta=0$.
+
+\paragraph{Centering constants.}
+With $d_j=(1-j)/2$ in this proof only, \eqref{eq:U} gives
+\begin{equation}\label{eq:Lrate}
+ L_{j,k,n}(Z)=l^{d_j}
+  \big(A_j(\delta,\sigma)+l^{-1} B_j(\delta,\sigma)
+                    +l^{-2} C_{j,l}(\delta,\sigma)\big),
+                    \qquad 1\le j\le5 ,
+\end{equation}
+where $A_j,B_j$ are analytic, and $C_{j,l}$ and its first two $\delta$
+derivatives are bounded. This is obtained by differentiating the
+square of $\partial_\sigma U$. For $\sigma=0$ the first two terms
+are exactly the first two continuous terms of [G, Sections 5
+and 6] at the midpoint. Indeed $U_0=p^{-3}X(t,l/n)$ and
+$l^{-1}U_1=p^{-3}Y(t,l/n)/n$ with the phase inverse $X$ and
+its first correction $Y$ in that paper.
+
+
+By the energy identity in [G, Section 2] the root contribution
+to $(\log D_n)''$ is $4\sum_{k<m}L_{1,k,n}$. This applies
+first on a real interval and then by analytic continuation.
+For $j=1,2,3,4$ suppress the second
+argument zero of $A_j,B_j$ and use the extensions from the
+continuous coefficients for larger arguments. Explicitly, in
+terms of [G] with $v>0$,
+\[
+  A_j(\sqrt v)=v^{-d_j}a_j(v),\qquad
+  B_j(\sqrt v)=v^{1-d_j}b_j(v).
+\]
+At $j=4$ only $a_4$ is needed, defined by one more derivative
+of the same velocity expression. All required bounds away
+from $v=0$ follow by analytic differentiation in the inverse
+phase chart. The functions vanish quadratically at $v=1/2$
+since $X(t,1/2)=\pi$ and $\psi(t,1/2)=0$ for all nearby $t$.
+
+Use the following sets of pairs of exponent and coefficient
+function,
+\[
+ \begin{split}
+ \mathcal E_1&=\{(0,A_1),(-1,B_1)\},\\
+ \mathcal E_2&=\{(-1/2,A_2),(-3/2,B_2)\},\\
+ \mathcal E_3&=\{(-1,A_3)\},\qquad
+ \mathcal E_4=\{(-3/2,A_4)\}.
+ \end{split}
+\]
+Subtract the corresponding cell integrals by putting
+\[
+ E_{j,k}(\eta)=L_{j,k,n}(0)
+    -\sum_{(d,C)\in\mathcal E_j}
+        \int_k^{k+1}\mathbf1_{\{d>-1\ \mathrm{or}\ x\ge1\}}\,
+                          x^d C(\eta\sqrt x)\,\dd x .
+\]
+Compared with [G] we also subtract the $B_2$ term. Here
+all nonintegrable powers are omitted on the first cell.
+For each fixed $k$ the constant and first expansion coefficient,
+denoted by $E_{j,k}(0)$ and $\dot E_{j,k}(0)$, are taken
+along the finite sequence as $\eta\downarrow0$. They exist for
+small labels by the field expansion and local simplicity, and
+for large labels by the interpolation.
+
+For large $k$, writing $l=k+1/2$, whenever $\eta\sqrt l$ is in the
+small chart, the bounds are
+\[
+ \big|\partial_\eta^a E_{j,k}(\eta)\big|
+                         \le C l^{-2+a/2},\qquad a=0,1,2.
+\]
+Indeed every omitted order has exponent at most $-2$,
+and each retained midpoint error at derivative order $a$
+is $O(l^{d-2+a/2})$. This follows by two cell-variable
+derivatives, since $\eta\sqrt x$ remains bounded. Use a
+slightly smaller chart to contain the full cell. For
+$l\asymp n$ the bound $O(l^{-2})$ at $a=0$ follows by
+the same two-saddle expansion on a fixed compact interval
+away from the cusp. For each fixed small label use the
+$O(\eta^2)$ remainder after the linear term from the field
+expansion. It follows that
+\[
+ \sum_{k<m}E_{j,k}(\eta)
+   =\sum_{k\ge0} E_{j,k}(0)+\eta\sum_{k\ge0}\dot E_{j,k}(0)
+                                      +O(\eta^2\log n).
+\]
+The discarded tails at $k\asymp n$ and beyond cost
+$O(n^{-1})$ in both terms including the factor $\eta$.
+
+It remains to sum the integrals. Their upper limit can be
+taken to be $n/2$ at a cost $O(n^{-2})$ by the quadratic
+vanishing. For $d>-1$ they are exactly a constant times
+$n^{1+d}$. The other two cases give
+\begin{align*}
+ \int_1^{n/2}x^{-1}C(\eta\sqrt x)\,\dd x
+   &=C(0)\log n+\fp\int_0^{1/2}\frac{C(\sqrt v)}{v}\,\dd v
+                                      -2\eta C'(0)+O(\eta^2),\\
+ \int_1^{n/2}x^{-3/2}C(\eta\sqrt x)\,\dd x
+   &=2C(0)+\eta\left(C'(0)\log n+
+          \fp\int_0^{1/2}\frac{C(\sqrt v)}{v^{3/2}}\,\dd v\right)
+                                                       +O(\eta^2).
+\end{align*}
+In the first formula the finite part removes
+$C(0)\log(1/b)$ from the integral starting at $b$.
+In the second it removes $2C(0)b^{-1/2}+C'(0)\log(1/b)$.
+Both follow by substituting $v=x/n$.
+
+The elementary contribution to order $a=j+1\ge2$ in
+$\log D_n$ is
+\[
+             \frac{(-1)^a(a-1)!}{2\cdot4^a}
+                 n^{2-a/2}(1-1/n)+O(n^{2-3a/2})
+\]
+by Taylor expansion of $\log((e^s-1)/s)$ at zero.
+Consequently, for $j=1,\ldots,4$, one has
+\begin{equation}\label{eq:rate-coeff}
+ (\log\cG_n)^{(j+1)}(0)-(\log\cG)^{(j+1)}(0)
+  =\eta\log n\,r_j+\eta D_j+O(n^{-1}\log n),
+\end{equation}
+where the constant terms agree by the already known convergence
+and
+\[
+ \begin{split}
+ (r_1,r_2,r_3,r_4)&=4(0,B_2'(0),0,A_4'(0)),\\
+ D_j&=4\sum_{k\ge0}\dot E_{j,k}(0)
+               +4\sum_{(d,C)\in\mathcal E_j}T(d,C)+e_j,\\
+ (e_1,e_2,e_3,e_4)&=(0,1/64,0,-3/256),\\
+ T(-1,C)&=-2 C'(0),\qquad
+ T(-3/2,C)=\fp\int_0^{1/2}v^{-3/2}C(\sqrt v)\,\dd v ,
+ \end{split}
+\]
+with $T=0$ for the other exponents.
+
+\paragraph{The logarithmic coefficients.}
+Write
+$c_*=\sqrt3/(8\pi)$, $\lambda=c_*^{-1/4}$, $z=\sigma/\lambda^2$,
+and $q=\lambda^2\delta$. Use the saddle parameter of [G],
+$A=\sqrt\delta\,\lambda(a+\ii b)$, at the leading inverse phase.
+The real saddle equations at phase $l/n$ give, with $\zeta_{\rm loc}=a+\ii b$,
+\begin{align*}
+  0&=\Re\left(\tfrac23\zeta_{\rm loc}^3-z\zeta_{\rm loc}/2+\tfrac25q\zeta_{\rm loc}^5\right)
+                                                +O(q^2),\\
+  \pi c_*&=\Im\left(\zeta_{\rm loc}^4/4-z\zeta_{\rm loc}^2/8+q\zeta_{\rm loc}^6/6\right)+O(q^2).
+\end{align*}
+Indeed these are obtained from
+$2\operatorname{artanh}A-tA/2=\ii X$ and
+$\Im(-\tfrac12\log(1-A^2)-tA^2/8)=\pi l/n$.
+Writing $h^4+zh=1$, $h(0)=1$, solve to first order
+$a=a_0+q a_1+O(q^2)$ and $b=b_0+q b_1+O(q^2)$.
+Direct substitution gives
+\begin{align*}
+ a_0&=\frac{\sqrt3}{2\sqrt h},
+ &b_0&=\frac{h^{3/2}}2,\\
+ a_1&=\frac{3\sqrt3(h^4-1)(5h^4+3)}
+                          {80 h^{3/2}(3h^4+1)},
+ &b_1&=\frac{\sqrt h(15h^8-70h^4-9)}{80(3h^4+1)} .
+\end{align*}
+Let $\phi=\arg G=\phi_0+q\phi_1+O(q^2)$, with $G$ the
+negative curvature in the original integration variable.
+Since $4G/(\delta\lambda^2)=
+\zeta_{\rm loc}^2-z/4+qz^2/16+O(q^2)$, writing $D=\partial_z=
+-h^2(1+3h^4)^{-1}\partial_h$, one finds
+\[
+ \phi_0(0)=\pi/3,\qquad
+ D\phi_0=-\frac{2\sqrt3 h^3}{(3h^4+1)^2},\qquad
+ \phi_1=-\frac{\sqrt3 h(15h^8+18h^4-1)}{10(3h^4+1)^2}.
+\]
+The inverse phase derivative and its first correction from [G]
+give $(U_0)_\sigma=-\lambda b/2$ and $U_1=\phi/(\lambda a)$.
+Hence
+\begin{align*}
+ A_4'(0)&=c_*D^4(b_0 b_1/2)\big|_{h=1}=-9c_*/256,\\
+ B_2'(0)&=-c_*D^2\left(
+       b_1 D(\phi_0/a_0)+b_0 D(\phi_1/a_0-\phi_0 a_1/a_0^2)
+                    \right)\big|_{h=1}=3c_*/640 .
+\end{align*}
+This proves $\sum r_j Z^{j-1}/(j-1)!=\mathcal R(Z)$.
+
+\paragraph{Continuation of the low labels.}
+The large labels are analytic on the whole rectangle by
+[G, Section 3], increasing the fixed cutoff $K$ if necessary.
+Take $K$ at least as large as the cutoff of [G, Section 4] on
+a fixed disk containing this rectangle. Every omitted root
+has bounded scaled field there, by the bound on the Mahler
+measure of the remaining monic polynomial in [G, Section 4.2].
+Follow the low labels from zero to $\Gamma$ along the real axis
+and then around $\Gamma$. All limiting roots in this bounded
+region are simple along the path. The expansion of Section~\ref{sec:fisher}
+gives $O(n^{-1/2})$ convergence with derivatives on a finite
+cover of the path. In detail, each initial limiting branch
+continues as long as it stays bounded and simple. The uniform
+finite-$n$ bound passes to that branch on every compact piece
+where continuation exists, excluding escape to infinity. Local
+implicit inversion then gives the finite cover, with uniqueness
+on overlaps. The two signs of a field have identical squared
+velocity, so permutations or a sign change after a circuit do
+not affect the sum.
+
+\paragraph{The field variation.}
+To identify the nonpolynomial part, follow any fixed $w=w_k(Z)$
+along these paths. The field expansion of Section~\ref{sec:fisher}
+gives
+\[
+      w_{k,n}=w+\eta(-u w'+(3/20)Zw)+O_k(\eta^2).
+\]
+Indeed the order-$\eta$ field coefficient at a zero is
+$-u\cF_Z-(3/20)Zw\cF_w$. This follows from
+$4\cF_Z-(256/15)\cF_{ZZZ}$ by the two field identities
+$\cF_Z=-\cF_{\omega\omega}/2$ and
+$\cF_{\omega\omega\omega}=3(\omega\cF-Z\cF_\omega)/16$.
+Thus
+\begin{equation}\label{eq:rate-velcorr}
+  w_{k,n}'{}^2=w'{}^2+
+             \eta\left(-(u w'{}^2)'+\tfrac3{20}(w^2)'\right)
+                          +O_k(\eta^2).
+\end{equation}
+For $j=5$ the same summation argument as for the cell
+remainders above gives, on the boundary path and on its
+connection to zero,
+\[
+ \sum_{k<m} L_{5,k,n}
+      =\sum_{k\ge0}L_{5,k}+\eta\sum_{k\ge0}\dot L_{5,k}
+                                  +O(n^{-1}\log n).
+\]
+Here no integrals need to be subtracted because $d_5=-2$.
+The interpolation at high labels gives second $\eta$ derivative
+$O(l^{-1})$ in the small chart. The part with $l\asymp n$
+and the omitted tails cost $O(n^{-1})$ by
+$L_{5,k,n},L_{5,k}=O(l^{-2})$ and
+$\dot L_{5,k}=O(l^{-3/2})$. Low labels use the local analytic
+expansion on the same finite cover.
+
+The additional trace in \eqref{eq:rate-velcorr} vanishes,
+\begin{equation}\label{eq:rate-trace}
+                        \sum_{k\ge0}(w_k^2)^{(6)}=0 .
+\end{equation}
+Put $e=n-2m$. Vieta's formula for the monic reciprocal polynomial
+of [G, Section 2] gives
+\[
+  2\sum_{k<m}\cos u_{k,n}(t)-e
+       =-n\exp(-(n-1)t/(2n)).
+\]
+The extra root in odd degree is $-1$. Consequently, with
+$t=4+Z/\sqrt n$,
+\[
+  \sum_{k<m}2n^{3/2}(1-\cos u_{k,n}(t))
+       = n^{3/2}\big(2m-e+n\exp(-(n-1)t/(2n))\big).
+\]
+The sixth $Z$ derivative of the right side is $O(n^{-1/2})$.
+For each fixed label the summand on the left tends locally to
+$w_k(Z)^2$ with all fixed derivatives near $Z=0$. For all large
+labels it is $O(l^{3/2})$ on $|Z|\le c\sqrt l$ by [G,
+Proposition 3.2], since $|u_{k,n}|\le C(l/n)^{3/4}$ there.
+Its sixth derivative on a smaller disk is $O(l^{-3/2})$ by
+Cauchy's estimate. Dominated convergence therefore gives
+\eqref{eq:rate-trace} near zero. The same summable bounds on
+every fixed compact continuation path, apart from a finite set of
+labels, extend the identity along the paths.
+
+
+By the energy identity, for $a\ge5$ on those paths,
+$(\log\cG)^{(a)}=4\sum_{k\ge0}L_{a-1,k}$.
+Indeed all elementary and normalizing terms vanish in the
+limit at these orders, and convergence follows from the
+large-label bounds. The elementary part at order six for
+finite $n$ costs $O(n^{-1})$. Combining the order-five
+velocity sum with \eqref{eq:rate-velcorr} and
+\eqref{eq:rate-trace} now gives
+\[
+  (\log\cG_n)^{(6)}-(\log\cG)^{(6)}
+    =-\eta\big(u(\log\cG)'\big)^{(6)}+O(n^{-1}\log n).
+\]
+Only orders at least five of the logarithm occur on the
+right since $u$ is quadratic. Integrate four times along the
+bounded paths starting at zero and use \eqref{eq:rate-coeff}.
+Writing $\mathrm T_3$ for Taylor truncation at degree three
+at zero, this identifies the polynomial as
+\[
+        P_{\rm reg}=\sum_{j=1}^4 D_j Z^{j-1}/(j-1)!
+                    +\mathrm T_3\big[\big(u(\log\cG)'\big)''\big].
+\]
+Finally divide by the two Fisher factors. Each root $z$
+moves by $\eta u(z)+O(\eta^2)$, so the first correction of
+its logarithm is $-\eta u(z)/(Z-z)$. Replacing $u(z)$ by
+$u(Z)$ changes this correction by an affine function and
+hence leaves its second derivative unchanged. This proves
+\eqref{eq:rate-plus} on the rectangle boundary. The maximum
+principle and Cauchy's estimate finish the proof.
+\end{proof}
+
+
+\section{A signed integral at the semicircle edge}\label{sec:signed}
+
+Let $r\to\infty$, $c r^{-3/2}\le h\le C' r^{-1/2}$ and
+$\phi$ be entire. We assume the two real estimates
+\begin{align}
+ |\phi(u)|&\le C_1(e^{-c_1 r u^2}+e^{-c_1r^2})
+       &&(|u|\le\pi/(2h)),\label{eq:weak}\\
+ \log|\phi(u)|&\le -ru^2/2+o_D(r)
+       &&(|u|\le D)\label{eq:compact}
+\end{align}
+for every fixed $D>0$. On a complex disk of fixed radius
+greater than two, assume one of the factorizations
+\begin{align}
+ \phi(u)&=\exp(rW(u)),\label{eq:plain}\\
+ \phi(u)&=C(\lambda-u)(u+\bar\lambda)\exp(rW(u)+i\eta u)
+                                                           \label{eq:two}
+\end{align}
+with $W(u)=-u^2/2+o(1)$ analytically, meaning locally uniformly,
+and $W(-\bar u)=\overline{W(u)}$. In \eqref{eq:two} assume
+$C\asymp1$ positive, $\eta=o(1)$ real, $\Re\lambda\ge c>0$,
+and $\lambda$ in a fixed smaller disk. We give a single
+argument covering both cases.
+
+Choose $2<B_0<B<B'<B''<R$ strictly inside the analytic disk, with $|\lambda|$ uniformly
+below $B_0$ in the second case. Use the analytic solution of
+the semicircle equation with semicircle probability measure
+$\mu$ supported on $[-2,2]$ and $s_h(x)=\sin(hx)/h$,
+\begin{equation}\label{eq:se}
+ W(f(u))+u^2/2+2\int K(u,v)\,d\mu(v)=\ell,\qquad
+ K(u,v)=\log\frac{s_h(f(u)-f(v))}{u-v} .
+\end{equation}
+Here $f=\mathrm{id}+o(1)$ in the power series norm
+$\sum|f_j|R^j$ after subtraction of the identity.
+For the analytic parameter dependence, write $G=f-\mathrm{id}$
+and remove the constant term with $\Pi$. Apply the contraction
+mapping principle to
+\[
+ G\longmapsto\frac1u\Pi\left(
+ -G^2/2+(W+\mathrm{id}^2/2)\circ f+2\int K(u,v)\,d\mu(v)\right).
+\]
+The norm of the linearization at the limiting data and $G=0$
+is at most
+$\frac2R\int(R-v)^{-1}d\mu(v)=1-\sqrt{1-4/R^2}<1$
+by expanding each monomial difference quotient, whose integrated
+coefficients are nonnegative. The divided difference has norm
+at most $\|G\|_R/(R-2)$ for $|v|\le2$.
+Thus the map is analytic on a sufficiently small ball and has
+a common contraction constant strictly below one there, for all
+large $n$, by Cauchy estimates. Its value at zero is $o(1)$.
+The iterates converge locally uniformly, also in any auxiliary analytic parameters.
+Consequently the solution is analytic in these parameters.
+For real data $f(-\bar u)=-\overline{f(u)}$ by uniqueness, and
+$\ell$ is real. All statements here and below use the branch
+of each near-identity logarithm vanishing at one.
+The estimates give $f'-1=o(1)$ on $|u|\le B''$, hence univalence
+there. In the second case put $\xi=f^{-1}(\lambda)$, which exists
+by the positive margin and satisfies $|\xi|<B_0$.
+
+Put $Z_m^{(r)}=r^{-m^2/2}(2\pi)^{m/2}\prod_{k=1}^m k!$ and
+\[
+ \mathcal I_r=\frac1{Z_r^{(r)}}\int_{[-\pi/(2h),\pi/(2h)]^r}
+       \prod_{i=1}^r\phi(u_i)
+       \prod_{i<j}s_h(u_i-u_j)^2\,du .
+\]
+When $\phi(u)=\E e^{2ihu(X-j)}$ for integer $j$ and the
+exponentially tilted coefficient law (possibly after convolution),
+$\mathcal I_r$ has the sign of the corresponding $\Delta_r(j)$.
+Indeed Fourier inversion and expansion of the two conjugate
+Vandermonde determinants give a positive factor times the
+integral, since
+$|e^{2ihu}-e^{2ihv}|^2=4h^2s_h(u-v)^2$ for real $u,v$.
+The positive tilt gives only positive row and column factors.
+
+Write
+\[
+  p_k(x)=\He_k(\sqrt r\,x)/\sqrt{k!},\qquad
+  c_k=r^{k/2}/\sqrt{k!}
+\]
+for the orthonormal Hermite polynomials of the centered normal
+law of variance $1/r$ and for their leading coefficients.
+In the second case let
+\begin{align*}
+ K_0&=\iint K\,d\mu\,d\mu,\qquad
+ b(u)=i\eta f(u)+
+ \sum_{\zeta=\xi,-\bar\xi}\log\frac{f(u)-f(\zeta)}{u-\zeta},
+ \qquad b_0=\int b\,d\mu .
+\end{align*}
+Then $K,b=o(1)$ on the bidisk and disk of radius $B''$,
+and $K_0,b_0$ are real by reflection.
+In the first case take the same $K_0$ and set $b=b_0=0$, $C=1$.
+
+\begin{lemma}\label{lem:signed}
+In the case of \eqref{eq:two}, for $\xi$ as above, real or complex, suppose some $\mathcal B_r>0$
+and fixed $L$ and $C_0$ satisfy
+\begin{equation}\label{eq:pol}
+   |p_j(\xi)|\le C_0(1+|r-j|)^L \mathcal B_r
+                    \qquad (0\le j\le r+1).
+\end{equation}
+Then
+\begin{equation}\label{eq:main}
+ \frac{c_r c_{r+1}\mathcal I_r}
+      {C^r e^{r^2(\ell-K_0)+r b_0}}
+    =\frac{\Re\big(p_{r+1}(\xi)\overline{p_r(\xi)}\big)}
+             {\Re \xi} +o(\mathcal B_r^2).
+\end{equation}
+In the case of \eqref{eq:plain},
+\begin{equation}\label{eq:positive}
+            \mathcal I_r=e^{r^2(\ell-K_0)}(1+o(1)),
+\end{equation}
+which is strictly positive for all large $r$.
+\end{lemma}
+
+We give the details since the expectation at the two points
+can be much smaller than that of its absolute value.
+We use the Gaussian matrix density and the concentration
+inequality in [M, Section 11]. Let $Y$ be a standard real Gaussian in the Euclidean space of
+$r$-by-$r$ Hermitian matrices with squared norm $\Tr Y^2$.
+Under $\E_m$, $(t_1,\ldots,t_m)$ are the eigenvalues of the
+leading block of $Y/\sqrt r$ in random order, with joint law
+\[
+     \frac1{Z_m^{(r)}}e^{-r\sum t_i^2/2}
+                        \prod_{i<j}(t_i-t_j)^2\,dt .
+\]
+Let $N_m=\#\{i\le m:|t_i|>B\}$. We use the edge bound
+\begin{equation}\label{eq:count}
+              \Pr(N_m\ge l)\le C_B e^{-c_B r l}
+                       \quad(1\le l\le m\le r).
+\end{equation}
+By interlacing it suffices to prove this when $m=r$.
+
+For completeness the upper bound two on the expectation of the
+largest eigenvalue of $Y/\sqrt r$ follows by Gaussian comparison.
+The process $U_v=v^*Yv/\sqrt r$ on complex unit vectors has
+increment variance $2(1-|v^*w|^2)/r$.
+For a complex standard Gaussian vector $a$ with independent
+entries of second absolute moment one, $V_v=2\Re(a^*v)/\sqrt r$
+has increment variance $4(1-\Re(v^*w))/r$, at least as large.
+To see the comparison on a finite set, take independent copies
+of the two processes and interpolate by
+$\sqrt{1-t}\,U+\sqrt t\,V$. Apply Gaussian integration by parts
+to the derivative of the expectation of
+$\lambda^{-1}\log\sum_j e^{\lambda x_j}$, $\lambda>0$.
+This gives
+\[
+ \frac{\lambda}{4}\,\E\sum_{j,k}p_jp_k
+ \big(\E(V_j-V_k)^2-\E(U_j-U_k)^2\big)\ge0,\qquad
+ p_j=e^{\lambda x_j}/\sum_k e^{\lambda x_k}.
+\]
+Letting $\lambda$ tend to infinity and taking increasingly dense
+finite sets gives
+$\E\max_v U_v\le\E\max_v V_v=2\E\|a\|/\sqrt r\le2$.
+The same holds for $-Y$.
+
+The Gaussian exponential estimate of [M, Section 11.2] and
+the $r^{-1/2}$ Lipschitz constant of these extremes imply
+$\mathbb P(\max_i |t_i|>B_0)\le C e^{-c r}$.
+The function
+\[
+        H(Y)=\left(\sum_i (|t_i|-B_0)_+^2\right)^{1/2}
+\]
+is also $r^{-1/2}$-Lipschitz, and has mean $o(1)$ by this last
+bound and $\E\sum_i t_i^2=r$. Since $N_r\ge l$ implies
+$H\ge(B-B_0)\sqrt l$, another application of the exponential
+estimate yields \eqref{eq:count}.
+\subsection{Smooth truncation and Gaussian derivatives}
+
+Use a smooth real nondecreasing odd truncation $\chi$ equal to the
+identity on $[-B,B]$ and constant on each of the two exterior rays
+beyond $B'$, with $|\chi|\le B'$. Write
+\[
+ \Lambda_j=\sum_{i=1}^j\delta_{\chi(t_i)}-r\mu,\qquad
+ H_j(z)=\int\frac{d\Lambda_j(t)}{z-t},\qquad
+ Q_j=\iint K\,d\Lambda_j\,d\Lambda_j+\int b\,d\Lambda_j .
+\]
+For $j<r$ the $t_i$ in these expressions are the $j$ eigenvalues
+of the leading principal block of the same scaled matrix.
+
+\begin{lemma}\label{lem:sob}
+Let $D^a$ be the Euclidean derivative of order $a$ in the
+$r^2$ standard real Gaussian coordinates before scaling,
+and use the Hilbert--Schmidt norm on its tensor. For every
+fixed nonnegative integer $a$,
+\[
+             \E_r\|D^a(e^{Q_r}-1)\|_{\rm HS}^2=o(1).
+\]
+For each fixed $p>0$ we have $\E e^{p|Q_j|}\le C_p\exp(o(1)(r-j)^2)$ uniformly for $0\le j\le r$.
+\end{lemma}
+\begin{proof}
+Let brackets denote normalized arc average on $|z|=B''$.
+The resolvent estimate of the equilibrium contour is
+\begin{equation}\label{eq:res}
+        \E e^{c_0\langle |H_r|^2\rangle}\le C,\qquad
+        |H_j(z)-H_r(z)|\le C_B(r-j)
+\end{equation}
+for some $c_0>0$. Here are details with the smooth truncation.
+Interlacing and monotonicity of $\chi$ give a total matched
+distance of at most $2B'$ at each one-row step. This proves the
+second inequality. The real and imaginary parts of $H_r(z)$
+are Lipschitz with bounded constants in the Gaussian coordinates,
+by the ordered eigenvalue contraction. Thus their centered parts
+are uniformly subgaussian. To bound the mean use
+$F(t)=1/(z-\chi(t))$ and $a_r=r^{-1}\sum_i F(t_i)$.
+Integration by parts in the eigenvalue density gives
+\[
+ \E_r\frac1r\sum_i t_i F(t_i)
+  =\E_r\frac1{r^2}\sum_{i,j}
+                      \frac{F(t_i)-F(t_j)}{t_i-t_j},
+\]
+with diagonal $F'$. On the untruncated region the two integrands
+equal $za_r-1$ and $a_r^2$.
+The exceptional event has probability $O(e^{-c_Br})$ by
+\eqref{eq:count}, and these integrands have bounded second
+moments, uniformly even for $|z|\ge B''$. Since
+$\E |a_r-\E a_r|^2=O(r^{-2})$, this proves
+$z\E a_r-1=(\E a_r)^2+O(r^{-2})$. The exact solutions differ
+by $\sqrt{z^2-4}$, bounded away from zero on this connected
+region. Thus $\E a_r$ is throughout within $O(r^{-2})$ of
+the solution tending to zero at infinity, the semicircle
+transform. Hence
+$\E H_r(z)=O(r^{-1})$. Subgaussian concentration and Jensen
+in the arc average prove \eqref{eq:res}.
+
+For every fixed $a\ge1$ there is a deterministic uniform bound
+\begin{equation}\label{eq:hder}
+         \sup_{|z|=B''}\|D^a H_r(z)\|_{\rm HS}\le C_{a,B}.
+\end{equation}
+To see this, $F'$ is smooth and compactly supported with uniform
+bounds of every order. Use Fourier inversion for $F'$ and
+integrate from zero, reducing the derivatives to those of
+$\Tr e^{isY/\sqrt r}$, with integrable Fourier weight after
+multiplication by $|s|^a/|s|$. By differentiating the matrix
+exponential under its integral formula, the order $a$ tensor is
+a sum of simplex averages over permutations of
+\[
+  (is/\sqrt r)^a\Tr(U_0 E_1 U_1\cdots E_a U_a),
+\]
+where the $U_j$ are unitary and $E_j$ denote the derivative
+directions. The trace tensor without the prefactor has squared
+Hilbert--Schmidt norm $r^a$. Indeed an orthonormal real basis
+of Hermitian matrices is a complex orthonormal basis of all
+matrices. By cyclicity and separate unitary changes of basis in
+each argument reduce to $\Tr(E_1\cdots E_a)$ in matrix units,
+with exactly $r^a$ nonzero entries, all one.
+This proves \eqref{eq:hder}.
+
+Cauchy integration of $b$ and $K$ against the resolvents and
+\eqref{eq:res} give
+\[
+         |Q_j|\le o(1)
+                   \bigl(1+\langle |H_r|^2\rangle+(r-j)^2\bigr).
+\]
+For $j=r$ the same right side bounds the Hilbert--Schmidt norm
+of every fixed derivative of $Q_r$, by \eqref{eq:hder} and the
+product rule. The exponential moment in \eqref{eq:res} then
+proves both assertions by the chain rule, using
+$|e^w-1|\le |w|e^{|w|}$ at order zero.
+\end{proof}
+
+\subsection{Orthogonal expansion}
+In the case of \eqref{eq:two} put $\mathcal P_m=\prod_{i=1}^m(\xi-t_i)(\bar\xi+t_i)$.
+For each increasing pair $J=(k,l)$ with $0\le k<l\le m+1$ let
+$I=\{0,\ldots,m+1\}\setminus J$ in increasing order and put
+\[
+ d=2m+1-k-l,\qquad
+ P_I(t)=\frac{\det(p_i(t_j))_{i\in I,\,1\le j\le m}}
+             {\det(p_i(t_j))_{0\le i<m,\,1\le j\le m}},
+ \qquad D_J=\frac{
+   \begin{vmatrix}p_k(\xi)&p_k(-\bar\xi)\\
+                   p_l(\xi)&p_l(-\bar\xi)\end{vmatrix}}
+                  {-\bar\xi-\xi}.
+\]
+Expansion of the Vandermonde on $(t_1,\ldots,t_m,\xi,-\bar\xi)$
+along its final two columns gives
+\begin{equation}\label{eq:lap}
+          c_m c_{m+1}\mathcal P_m
+                =(-1)^m\sum_J(-1)^d D_J P_I .
+\end{equation}
+The sign $(-1)^m$ comes from the $m$ factors $\bar\xi+t_i$.
+The $P_I$ are orthonormal in $L^2(\E_m)$ by expansion of the
+two determinants against the product normal law. In particular
+\eqref{eq:pol} gives
+\begin{equation}\label{eq:abs}
+       \|\mathcal P_m\|_2\le
+       \frac{C' r^{2L+1}\mathcal B_r^2}{c_m c_{m+1}}
+                            \qquad (0\le m\le r).
+\end{equation}
+
+At $m=r$ each $P_I$ is a polynomial in the matrix coordinates,
+entirely in Gaussian degree $d$. Indeed by the fundamental theorem
+on symmetric polynomials it has total degree $d$.
+Average any test polynomial of lower degree over unitary
+conjugation. The resulting symmetric polynomial of the eigenvalues
+has no greater degree. After multiplication by the denominator
+determinant, each monomial of the test has degree below
+$\sum_{i\in I}i$ and hence is orthogonal to the numerator by
+one-variable orthogonality. For a smooth Gaussian function $H$
+and $d\ge a$, the squared norm of its degree-$d$ projection
+is at most
+\[
+      \frac{\E\|D^a H\|_{\rm HS}^2}
+          {d(d-1)\cdots(d-a+1)} .
+\]
+This follows by expansion in products of normalized Hermite
+polynomials and integration by parts. Apply it to $e^{Q_r}-1$,
+with $a$ arbitrarily large but fixed. Using the order-zero bound
+for $d<2a$, Lemma~\ref{lem:sob} gives
+\[
+   |\E_r[P_I(e^{Q_r}-1)]|\le o_A(1)(1+d)^{-A}
+\]
+for every fixed $A$. Since $|D_J|\le C'(1+d)^{2L}\mathcal B_r^2$
+and at most $1+d$ pairs give degree $d$, summing with $A>2L+2$
+yields
+\begin{align}
+ c_r c_{r+1}\E_r[\mathcal P_r e^{Q_r}]
+ &=(-1)^r D_{(r,r+1)}+o(\mathcal B_r^2)\notag\\
+ &=\frac{\Re\big(p_{r+1}(\xi)\overline{p_r(\xi)}\big)}
+             {\Re\xi}+o(\mathcal B_r^2).           \label{eq:expected}
+\end{align}
+The last equality uses the parity of $p_k$. For a bound
+$C'(1+|r-j|)^2\mathcal B_r$ in \eqref{eq:pol}, derivatives
+through order fourteen suffice.
+
+
+We will also need the following analytic version of
+\eqref{eq:expected}. Inside the unrestricted Gaussian expectation,
+replace $\bar\xi$ everywhere by a second parameter $\xi^\dagger$,
+allowing complex analytic data. If $\Re\xi,\Re\xi^\dagger$ stay
+bounded below by a positive constant, \eqref{eq:pol} holds for
+both points, and $K,b$ remain $o(1)$ on the same fixed domains,
+the leading expression becomes
+\[
+  \frac{p_{r+1}(\xi)p_r(\xi^\dagger)+
+            p_r(\xi)p_{r+1}(\xi^\dagger)}{\xi+\xi^\dagger}.
+\]
+The error is unchanged. Indeed the expansion \eqref{eq:lap} is
+algebraic and the Sobolev estimates use only absolute bounds.
+This expectation is holomorphic in any such auxiliary parameters
+by domination on compact sets. In the case of \eqref{eq:plain}
+take $\mathcal P_m=1$. Lemma~\ref{lem:sob} immediately gives
+$\E_r e^{Q_r}=1+o(1)$.
+
+\subsection{Relative bounds for the deformed tails}
+\begin{proof}[Completion of the proof of Lemma~\ref{lem:signed}]
+Use a smooth cutoff $\chi_0$, one on $[-B,B]$ and zero outside
+$(-B',B')$, and deform each real variable by
+$F(x)=x+\chi_0(x)(f(x)-x)$ with the correction zero outside.
+The original integrand is entire and the endpoints are fixed.
+Choose a large fixed $D>B''$. For the variables with $|t_i|\le D$
+numbered $1,\ldots,m$, including their Jacobians and all mutual
+sine differences, the integrand divided by the unnormalized
+Gaussian eigenvalue density equals
+\[
+   C^m\mathcal P_m
+     \exp\{mr\ell-r^2K_0+r b_0+Q_m\}
+                               \qquad(N_m=0).
+\]
+Indeed the diagonal of $K$ contributes the Jacobians, and
+\eqref{eq:se} cancels the terms linear in the centered empirical
+measure from the off-diagonal kernel. If $N_m>0$, the modulus of
+the ratio is bounded by the modulus of this expression times
+$\exp(\epsilon_r rN_m)$ for some $\epsilon_r=o_D(1)$.
+To verify this, note that $F'=1+o(1)$ and all logarithmic
+difference kernels are $o_D(1)$, also on the diagonal.
+Replacing them by $K(\chi(t_i),\chi(t_j))$ affects at most
+$2rN_m$ terms. For exceptional points the compact real bound on
+$\phi$, or the complex expansion of $W$ on the cutoff segment,
+gives
+$\log|\phi(F(t))|+rt^2/2\le o_D(r)$.
+The comparison expression for this relative potential is
+\[
+ \log C+\log|(\xi-t)(\bar\xi+t)|
+       +\Re\left[r\big(W(f(\chi(t)))+\chi(t)^2/2\big)+b(\chi(t))\right].
+\]
+It is $o_D(r)$ in modulus there, since $|\xi|<B_0<B<|t|$.
+Here for \eqref{eq:plain} we omit the two linear factors and
+use $b=0$. On nonexceptional points the factors agree exactly, including
+at zeros.
+
+For $l=r-m$, \eqref{eq:count} and Lemma~\ref{lem:sob} imply
+\[
+ \E_m[{\bf1}_{N_m>0}\exp(2|Q_m|+2\epsilon_r rN_m)]
+                 \le C'e^{-c r+o(1)l^2}
+\]
+by Cauchy--Schwarz and summing a geometric series. We first give the estimates for \eqref{eq:two}. At $m=r$
+a second Cauchy--Schwarz with \eqref{eq:abs} therefore permits
+replacement of the whole $D$-box by the unrestricted expectation
+in \eqref{eq:expected}, at a cost $O(e^{-c' r}\mathcal B_r^2)$ after
+the normalization in \eqref{eq:main}. This includes the error
+from extending the expectation outside the box.
+
+For $m<r$ apply the same bounds without the indicator and
+use
+\[
+ \frac{c_r c_{r+1}}{c_m c_{m+1}}
+ \le\prod_{q=m+1}^r\frac r q\le e^l,
+\]
+the last inequality following by integration of $\log(r/x)$.
+The absolute internal contribution after multiplication by
+$c_r c_{r+1}/(C^r e^{r^2(\ell-K_0)+r b_0})$ is at most
+\[
+ C' r^{2L+1}\mathcal B_r^2 Z_m^{(r)}
+                               \exp\{O(l)+o_D(1)rl\},
+\]
+using $\ell=o(1)$ and $l\le r$.
+Order the $l$ other variables by decreasing absolute value. All
+are real. At the $i$th one $t$ each of the $q=r-i$ remaining
+sine differences costs at most $C'|t|$ in modulus before squaring.
+This follows from $|\sin(a+i b)|\le|a+i b|\cosh b$ and bounded
+imaginary deformations. The integrated cost is at most
+$C_2^{q+1}r^{-q-1/2}q!\,e^{-c_2 D^2 r}$ by \eqref{eq:weak}.
+Indeed reserve part of the Gaussian bound for the cutoff and
+integrate the remaining moment. The second term there contributes
+$e^{-c_1 r^2+O(r\log r)}$ since $h^{-1}=O(r^{3/2})$.
+The constants are independent of $D$, for $r$ large depending
+on $D$. The number of choices and Gaussian normalizations satisfy
+\[
+   \frac{r!}{m!}\frac{Z_m^{(r)}}{Z_r^{(r)}}
+        \prod_{q=m}^{r-1}r^{-q-1/2}q!=(2\pi)^{-l/2}.
+\]
+Choose $D$ large enough to absorb $C_2^{rl}$. Summing the
+remaining exponential decay over $l\ge1$ gives
+$O(e^{-c'r}\mathcal B_r^2)$, proving \eqref{eq:main}.
+In particular the normalized integral differs from
+$c_r c_{r+1}\E_r[\mathcal P_r e^{Q_r}]$ by this exponentially
+small error. For \eqref{eq:plain}, omit $c_m c_{m+1}$ at
+every size, take $\mathcal B_r=1$ and use
+$\|\mathcal P_m\|_2=1$. The same bounds prove
+\eqref{eq:positive}.
+\end{proof}
+
+
+\section{Tuning and localization}\label{sec:tune}
+
+We now apply Section~\ref{sec:signed} to $P$.
+Let $\rho=r/n$ vary over a compact subinterval of
+$(0,A_\diamond)$, and let the real number $t$ be bounded.
+Use $X$ from \eqref{eq:analytic} and let $\E_t$ denote
+a further tilt by $e^{tX/n^{3/2}}$.
+Set
+\[
+ \gamma=\sqrt{\rho/V},\qquad 2h=\gamma n^{-3/2},\qquad
+ J_n(t)=\E X+n^{5/2}g_n'(t),\qquad \eta=2h(J_n(t)-j).
+\]
+For now we require only $\eta=o(1)$. The characteristic function
+factors near zero in the form
+\begin{align*}
+ \phi(u)&=\E_t e^{2ihu(X-j)}
+       =C(\lambda-u)(u+\bar\lambda)e^{rW(u)+i\eta u},\\
+ C&=\frac{\gamma^2}{y_n^2+t^2},\qquad
+ \lambda=\frac{y_n+i t}{\gamma},\\
+ W(u)&=\rho^{-1}\big(g_n(t+i\gamma u)-g_n(t)-i\gamma u g_n'(t)\big).
+\end{align*}
+The quotient in \eqref{eq:analytic} is regular on fixed closed
+rectangles in the strip. Since $2\gamma<y_\diamond$, there is
+an $R>2$ with $W=-u^2/2+O(n^{-1/2})$ on a disk slightly larger
+than $|u|\le R$, uniformly also on a small complex neighborhood
+of our compact $(t,\rho)$ set. For real data \eqref{eq:compact}
+follows from \eqref{eq:upper} at $t+i\gamma u$ and the
+corresponding equivalent at $t$. The global Fourier estimate
+[M, Section 9] gives \eqref{eq:weak}, as $2h\asymp n^{-3/2}$
+and the tilted standard deviation is asymptotic to
+$\sqrt V\,n^2$.
+
+Whenever the limiting value of $|\lambda|$ is at most two,
+we can apply Section~\ref{sec:signed} in a fixed neighborhood.
+We use the solution $f$ of \eqref{eq:se}, analytically
+dependent on $t,\rho$. Thus
+\[
+        \xi=\xi_n(t,\rho)=f^{-1}(\lambda)
+             = (y_*+i t)/\gamma+o(1),\qquad |\xi|<B_0,
+\]
+with locally uniform convergence of every fixed derivative.
+This follows from $f'-1=o(1)$ there and the positive margin
+around $\lambda$. In particular
+$\partial_t\Im\xi\to1/\gamma>0$. For $\rho$ near $\rho_*$
+or in a compact subinterval of $(\rho_*,A_\diamond)$
+there exists a unique small real $t=t_n(\rho)=o(1)$ making
+$\xi$ real, and
+\begin{equation}\label{eq:an}
+  a_n(\rho)=\xi_n(t_n(\rho),\rho)
+      \longrightarrow a(\rho)=2\sqrt{\rho_*/\rho}
+      \quad\text{in every fixed } C^k .
+\end{equation}
+Here and below, the parameters in the defining formulas are taken
+as continuous before imposing $r=n\rho\in\mathbb Z$.
+Set
+\[
+     J_{n,r}=J_n(t_n(\rho)),\qquad
+     j_{n,r}=\left\lceil J_{n,r}-\tfrac12\right\rceil .
+\]
+At this tilt and integer the rounding enters through
+$\eta=O(n^{-3/2})$, leaving the insertion points real.
+These indices are interior since by [M, Section 9] both
+distances of $\E X$ to the ends are of order $n^3$.
+
+For other indices it will be useful to take $\eta=0$ exactly.
+If the true saddle $s_j$ satisfies $T'(s_j)=j$ and
+$t'=n^{3/2}(s_j-s_n)$ is bounded, then
+\begin{equation}\label{eq:true}
+ j=J_n(t')+n^{3/2}\frac{2t'}{(t')^2+y_n^2}.
+\end{equation}
+Since $J_n'(t)=n^{5/2}(V+o(1))$ on fixed compact real sets,
+there is a unique nearby $t$ with $J_n(t)=j$ and
+$t-t'=O(|t'|/n)$. This change of tilt does not affect signs.
+
+
+\begin{lemma}\label{lem:localize}
+Consider a sequence with $r/n$ tending to $\rho<A_\diamond$
+and $\Delta_r(j)\le0$ at admissible indices $j$. Then
+$\rho\ge A$ and $t'=n^{3/2}(s_j-s_n)$ stays bounded. Every
+limit $\tau$ of $t'$ satisfies
+\begin{equation}\label{eq:localize}
+          \sqrt{V/\rho}\,|y_*+i\tau|\le2 .
+\end{equation}
+In particular if $\rho\le\rho_*$ we must have
+\begin{equation}\label{eq:necessary}
+              r/n\to\rho_*,\qquad t'\to0 .
+\end{equation}
+\end{lemma}
+\begin{proof}
+By [M, Theorem 1.1] we can assume $\rho>0$. By [M, Section 10],
+which allows every fixed upper bound on $r/n$, we can also
+assume $k=\min(j,L-j)>c_*N$ with some fixed $c_*>0$.
+Use the tilt at the true saddle and set $\sigma^2=T''(s_j)$,
+$2h=\sqrt r/\sigma$ for now. Then $cn\le\sigma\le Cn^2$
+and \eqref{eq:weak} holds by [M, Section 9]. Put
+$\phi(u)=\E_{s_j}e^{2ihu(X-j)}$, where the subscript $s_j$
+means a tilt directly from the original coefficients.
+
+If $|t'|\to\infty$ along a subsequence,
+Corollary~\ref{lem:escape} excludes zeros on
+$|s-s_j|\le D\sqrt n/\sigma$ for every fixed $D$. On every
+fixed disk the logarithm at zero of
+$\E_{s_j}\exp(z\sqrt r(X-j)/\sigma)$ divided by $r$ therefore
+tends analytically to $z^2/2$. Indeed the real variance on
+the translated interval is comparable to $\sigma^2$, and
+the standardized third derivative of $T$ is $O(n^{-d})$
+there for any $1/2<d<1$, by [M, Section 9]. On compact
+intervals of $|s|$ away from zero the same bound follows
+from the analytic endpoint estimates of [M, Section 8].
+Taylor's formula gives real convergence, while positivity
+of the coefficients bounds the real part by the value on
+the real axis. The Borel--Carath\'eodory inequality and
+normal families give the complex assertion. Thus
+\eqref{eq:plain} and \eqref{eq:compact} hold, and
+\eqref{eq:positive} contradicts the sign assumption.
+
+Otherwise pass to a limit $t'\to\tau$. We have
+$\sigma\sim\sqrt V\,n^2$. By \eqref{eq:product} and
+\eqref{eq:upper} the bound \eqref{eq:compact} holds and
+the analytic Gaussian approximation holds on every disk
+of radius strictly below
+\[
+      \sqrt{V/\rho}\,\inf\{|z-x_*-\tau|:
+              \cF(z,\omega)=\cF_\omega(z,\omega)=0
+                            \text{ for some }\omega\}.
+\]
+Indeed one takes the logarithm on the translated disk free
+of the limiting zeros and subtracts its tangent at the origin.
+Since $2\sqrt{\rho/V}<y_\diamond$, this radius exceeds two
+unless \eqref{eq:localize} holds. An application of
+\eqref{eq:positive} again excludes that possibility of a
+larger radius. This proves the lemma.
+\end{proof}
+
+\section{Locating the first failure to within a vanishing error}
+
+Let $\zeta<0$ be the largest real zero of $\Ai$.
+Define real numbers $r_0=r_0(n)$ and $r_c=r_c(n)$ by
+\begin{equation}\label{eq:define}
+  a_n(r_0/n)=2,\qquad
+  a_n(r_c/n)=2+\zeta r_c^{-2/3}+3/(2r_c),
+                   \qquad r_0/n,\ r_c/n\to\rho_* ,
+\end{equation}
+using the tuned point in \eqref{eq:an}.
+Both exist and are locally unique by the derivative convergence.
+Put $c_n=-(r_0/n)a_n'(r_0/n)\to1$. Taylor's formula gives
+\begin{equation}\label{eq:expand}
+             r_c=r_0-\frac{\zeta}{c_n}\,r_0^{1/3}
+                          -\frac{3}{2c_n}+O(n^{-1/3}).
+\end{equation}
+The centering uses the finite regular part of the logarithm,
+so no unstated rate of convergence is involved.
+
+\begin{theorem}\label{th:airy}
+The order of total positivity satisfies
+\[
+                  R_n=\lfloor r_c+o(1)\rfloor .
+\]
+More explicitly, for every fixed $\epsilon>0$ and all
+sufficiently large $n$, all admissible minors through order
+$r_c-\epsilon$ are strictly positive, and $\mathrm{PF}_r$
+fails for each integer $r\ge r_c+\epsilon$.
+For $\epsilon\le r-r_c\le1-\epsilon$, the original sequence
+already has $\Delta_r(j_{n,r})<0$ at the index in Section~\ref{sec:tune}.
+Here admissibility for $(d_{b-a})$ means that each diagonal
+index difference of the minor belongs to $[0,\deg P]$.
+\end{theorem}
+
+For the upper bound and the negative consecutive minors the
+local isolation in Section~\ref{sec:critical} alone suffices. The $o(1)$ inside
+the floor allows either integer outcome near an exact threshold.
+The term $-\zeta r_0^{1/3}/c_n$ is associated with the common
+turning point, and $-3/(2c_n)$ comes from the larger of the
+two adjacent Hermite degrees.
+
+\subsection{Hermite bounds for complex arguments near the edge}
+Use $\nu=r^{-1/3}$ and
+\[
+       \Ai(z)=\frac1{2\pi i}
+          \int_{1-i\infty}^{1+i\infty}e^{t^3/3-zt}\,dt,\qquad
+       \mathcal A_r(\xi)=(2\pi)^{1/4} r^{-1/12} e^{r\xi^2/4}.
+\]
+The zeros of $\Ai$ are simple and negative. Here is a quick
+justification. Differentiation and integration by parts give
+$\Ai''(z)=z\Ai(z)$. For fixed $z$ the function $\Ai(x+z)$
+and its derivative decay exponentially as $x\to+\infty$, by
+this integral. The solution is nonzero as a function by Fourier
+uniqueness on the vertical contour. If $\Ai(z)=0$, multiply the
+equation on $x\in[0,\infty)$ by $\overline{\Ai(x+z)}$ and integrate
+by parts. The result forces $z$ to be real negative. Simplicity
+follows by uniqueness for the second-order equation, and existence
+of zeros follows by Sturm comparison of the real solution
+$\Ai(-x)$ with $\sin x$ for $x>1$.
+
+\begin{lemma}\label{lem:turning}
+For fixed $M>0$, $\xi=2+\nu^2 z$, $|z|\le M$, and $k=0,1$,
+\begin{equation}\label{eq:airy}
+       \frac{p_{r+k}(\xi)}{\mathcal A_r(\xi)}
+             =\Ai(z)-\nu(k+1/2)\Ai'(z)+O_M(\nu^2).
+\end{equation}
+Moreover for every fixed $H>0$,
+\begin{equation}\label{eq:shift}
+  \left|\frac{p_{r+k}(\xi)}{\mathcal A_r(\xi)}\right|
+       \le C_{H,M}\big(|\Ai(z)|+\nu(1+|k|)\big)
+                        \qquad (-H/\nu\le k\le 1).
+\end{equation}
+\end{lemma}
+\begin{proof}
+Recall the coefficient integral for probabilists' Hermite
+polynomials,
+\begin{equation}\label{eq:Hcoeff}
+  p_j(x)=\sqrt{j!}\,r^{-j/2}
+      \oint e^{r(xw-w^2/2)}w^{-j}\,\frac{dw}{2\pi i w},
+\end{equation}
+on a counterclockwise circle about zero.
+Use $w=e^{-\nu t}$ for
+$\Re t=1$ and $|\Im t|\le\pi/\nu$. The contour is traversed
+once, with the reversal of orientation canceling the sign
+in $dw/w=-\nu\,dt$. Extract $e^{r(\xi-1/2)}$.
+The exponent that remains is
+\begin{align*}
+ &r\left[\xi(e^{-\nu t}-1)-(e^{-2\nu t}-1)/2+\nu t\right]+k\nu t\\
+ &\hspace{8mm}=t^3/3-zt+\nu(kt+zt^2/2-t^4/4)
+                              +O_M\big(\nu^2(1+|t|^5)\big)
+\end{align*}
+on $|t|\le 2\log r$. On the full contour put $\theta=-\nu\Im t$.
+Relative to $\theta=0$ the real part is bounded above by
+\[
+ -r(1-\cos\theta)e^{-\nu}
+     \big[\Re\xi-e^{-\nu}(1+\cos\theta)\big]
+           +r|\Im\xi|\,|\sin\theta|
+   \le -c|\Im t|^2+C_M|\Im t|.
+\]
+For fixed $k$, the expansion under the integral now has
+integrated error $O_M(\nu^2)$, by the Gaussian majorant and
+Taylor's formula. The prefactor after division by
+$\mathcal A_r(\xi)$ is
+\[
+   \frac{\nu \sqrt{(r+k)!}\,r^{-(r+k)/2}
+                       e^{r(\xi-1/2)}}{\mathcal A_r(\xi)}
+          =(1+O_k(r^{-1}))e^{-\nu z^2/4}.
+\]
+The linear coefficient in $\nu$ from the integral alone is
+$-k\Ai'+z\Ai''/2-\Ai^{(4)}/4$.
+Since $\Ai^{(4)}=2\Ai'+z^2\Ai$, the prefactor cancels the
+remaining $z^2\Ai/4$ term. This proves \eqref{eq:airy}.
+For $|k|\le (H+1)/\nu$ the prefactor remains bounded, as its
+ratio to the one at $k=0$ has logarithm $O((k^2+|k|)/r)$.
+The integral differs from the one at $k=0$ by $O_{H,M}(\nu|k|)$
+using $|e^{k\nu t}-1|\le e^{H+1}\nu |kt|$ on $\Re t=1$.
+Together these facts prove \eqref{eq:shift}.
+\end{proof}
+
+To control earlier degrees use the following elementary observation.
+For $x=\Re\xi>0$ and $x\ge 2\sqrt{J/r}$, the adjacent ratios
+\[
+   R_j(\xi)=\sqrt{\frac{j+1}r}\frac{p_{j+1}(\xi)}{p_j(\xi)}
+          = \xi-\frac{j/r}{R_{j-1}(\xi)},\qquad R_0=\xi ,
+\]
+are well defined through $j=J-1$ and
+$\Re R_j\ge \sqrt{J/r}$ there. This follows by induction since
+$\Re(1/w)\le1/\Re w$ for $\Re w>0$. In particular
+$|p_0|\le\cdots\le|p_J|$. For bounded $z$ in
+Lemma~\ref{lem:turning}, choose
+$J=r-\lceil (M+1)r^{1/3}\rceil$.
+Then $2\sqrt{J/r}\le 2-(M+1)r^{-2/3}\le\Re\xi$.
+Hence \eqref{eq:shift} gives the all-degree estimate
+\begin{equation}\label{eq:all}
+   |p_j(\xi)|\le C_M(1+|j-r|)
+          |\mathcal A_r(\xi)|\big(|\Ai(z)|+\nu\big)
+                         \qquad(0\le j\le r+1).
+\end{equation}
+
+\begin{lemma}\label{lem:out}
+Suppose $\xi\to 2$, $\Delta=|\xi-2|$, $r^{2/3}\Delta\to\infty$
+and $\Re\xi\ge2-o(\Delta)$. Then
+\[
+             p_{r+1}(\xi)/p_r(\xi)\to1,\qquad
+             \max_{0\le j\le r+1}|p_j(\xi)|\le C |p_r(\xi)|.
+\]
+\end{lemma}
+\begin{proof}
+Take $J=r-\lceil 2r\Delta\rceil$. For $J\le j\le r+1$
+let $x_j=\xi\sqrt{r/j}$, and let $w_j+w_j^{-1}=x_j$
+with $|w_j|>1$. Indeed $|x_j-2|\asymp\Delta$ and
+$\Re(x_j-2)\ge-o(\Delta)$ throughout this range. For the
+lower bound on the modulus, either $|\Im\xi|\gg\Delta$ or
+$\Re(\xi-2)\gg\Delta$ along a subsequence, while the decrement
+at $j=r+1$ is only $O(1/r)=o(\Delta)$. Consequently
+$w_j=1+\sqrt{x_j-2}+O(\Delta)$ with positive real part
+of the square root, so
+\[
+        |w_j|-1\asymp\sqrt\Delta,\qquad
+    \Re(1-w_j^{-2})\asymp |1-w_j^{-2}|\asymp\sqrt\Delta .
+\]
+Apply the coefficient integral with degree $j$, variable $x_j$
+and scale $j$ (so $\sqrt j\,x_j=\sqrt r\,\xi$).
+On the circle $w_j^{-1}e^{i\theta}$ the real phase difference
+from $\theta=0$, before multiplication by $j$, is exactly
+\[
+    -(1-\cos\theta)(1-\Re(w_j^{-2}e^{i\theta}))
+                      \le -c\sqrt\Delta\,\theta^2
+                    \qquad (|\theta|\le\pi).
+\]
+The complex phase has vanishing first derivative, second
+derivative $-(1-w_j^{-2})$, and bounded third derivative.
+After the change $\theta=(j\sqrt\Delta)^{-1/2}v$, the cubic
+error on compact $v$-sets is
+$O((j\Delta^{3/2})^{-1/2}|v|^3)=o(1)$ and the dominating
+Gaussian is uniform. The complex Gaussian integral after
+rescaling is bounded away from zero. Thus Stirling gives
+\[
+ p_j(\xi)=(2\pi j)^{-1/4}(1-w_j^{-2})^{-1/2}
+      e^{j\Phi(w_j)}(1+o(1)),\qquad
+         \Phi(w)=\log w+(1+w^{-2})/2,
+\]
+uniformly in this range, with principal branches near $w=1$.
+Regarding $j$ as continuous,
+$(d/dj)[j\Phi(w_j)]=\log w_j$ has positive real part.
+The exponential modulus therefore increases with $j$,
+and its ratio at $r+1,r$ tends to one. The prefactors
+are comparable throughout, with ratio tending to one at
+$r+1,r$ since $1/r=o(\Delta)$. This proves the claims for
+$j\ge J$. For earlier degrees apply the ratio observation,
+using $2\sqrt{J/r}\le 2-2\Delta\le \Re\xi$.
+\end{proof}
+
+\subsection{Lower bound in every imaginary direction}
+\begin{proof}[Proof of the lower bound in Theorem~\ref{th:airy}]
+Argue by contradiction for admissible consecutive minors
+of order $r\le r_c-\epsilon$. By \eqref{eq:necessary} we may
+assume $r/n\to\rho_*$ and $t'=n^{3/2}(s_j-s_n)\to0$.
+Choose $t$ by \eqref{eq:true} and the paragraph after it,
+so $t\to0$ and $\eta=0$. Hence Lemma~\ref{lem:signed} is available. Its point
+$\xi=\xi_n(t,r/n)\to2$ satisfies
+\begin{equation}\label{eq:cross}
+     |\Re\xi-a_n(r/n)|\le o(1)|\Im\xi|.
+\end{equation}
+Indeed along the short segment to the tuned value $t_n(r/n)$
+the real component of $\partial_t\xi$ is $o(1)$, and the
+imaginary component is bounded below by a positive constant.
+Also by \eqref{eq:an} and \eqref{eq:define},
+\begin{equation}\label{eq:real-c}
+   a_n(r/n)\ge 2+\zeta r^{-2/3}
+                          +(3/2+\epsilon/2)r^{-1}
+\end{equation}
+for large $n$. The derivative in the real order variable of
+$a_n(r/n)-2-\zeta r^{-2/3}-3/(2r)$ is
+$-(1+o(1))/(n\rho_*)$ throughout the interval between $r$ and
+$r_c$, which proves this bound even when the distance to $r_c$
+diverges.
+
+Set $z=r^{2/3}(\xi-2)$, passing to subsequences as needed.
+If $|z|\to\infty$, \eqref{eq:cross} and \eqref{eq:real-c}
+imply $\Re\xi\ge 2-o(|\xi-2|)$. Lemma~\ref{lem:out} and
+\eqref{eq:main} with $\mathcal B_r=|p_r(\xi)|$ now give strict
+positivity, since $p_{r+1}(\xi)/p_r(\xi)\to1$.
+
+Otherwise we may assume $z$ converges to a finite limit $z_0$.
+Equations \eqref{eq:cross} and \eqref{eq:real-c} imply
+$\Re z_0\ge\zeta$. Use \eqref{eq:all} in
+Lemma~\ref{lem:signed} with
+$\mathcal B_r=|\mathcal A_r(\xi)|(|\Ai(z)|+\nu)$.
+If $z_0\ne\zeta$, then $\Ai(z_0)\ne0$, so both adjacent
+polynomials divided by $\mathcal A_r(\xi)$ have the same nonzero
+limit by \eqref{eq:airy}, proving positivity.
+For $z_0=\zeta$, set
+\[
+       b=(z-\zeta)/\nu=r(\xi-2-\zeta r^{-2/3}).
+\]
+If $|b|\to\infty$, then $\nu=o(|\Ai(z)|)$ by simplicity, and
+both adjacent polynomials equal
+$\mathcal A_r(\xi)\Ai(z)(1+o(1))$. Their product with conjugation
+has positive real part of order $\mathcal B_r^2$.
+Finally, if $b$ stays bounded, \eqref{eq:cross} and
+\eqref{eq:real-c} give $\Re b\ge 3/2+\epsilon/3$ for large $n$.
+Uniformly for bounded complex $b$,
+\begin{equation}\label{eq:airyshift}
+     \frac{p_{r+k}(\xi)}
+                 {\nu\mathcal A_r(\xi)\Ai'(\zeta)}
+                    =b-k-1/2+o(1)\qquad(k=0,1).
+\end{equation}
+The relevant real product at this scale is
+\begin{equation}\label{eq:bprod}
+     (\Re b-1/2)(\Re b-3/2)+(\Im b)^2 .
+\end{equation}
+It is bounded below by a positive constant in the current case,
+and $\mathcal B_r\asymp\nu|\mathcal A_r(\xi)|$. Thus in every
+case \eqref{eq:main} gives a strictly positive minor, the desired
+contradiction. The band argument of [M, Section 13] promotes
+this to strict positivity for all admissible minors in the
+stated range. All other minors vanish.
+\end{proof}
+
+\subsection{Upper bound and the rounding issue}
+\begin{proof}[Proof of the upper bound in Theorem~\ref{th:airy}]
+For $r-r_c=O(1)$, under the tuned tilt at the nearest integer
+index in Section~\ref{sec:tune}, the point $\xi=a_n(r/n)$ is real and
+\begin{equation}\label{eq:btune}
+   b=r(a_n(r/n)-2-\zeta r^{-2/3})
+                       =3/2-(r-r_c)+o(1)
+\end{equation}
+by the same derivative computation.
+If $\epsilon\le r-r_c\le1-\epsilon$, expression
+\eqref{eq:bprod} is bounded above by a negative constant.
+Use \eqref{eq:all}, \eqref{eq:airyshift} and
+Lemma~\ref{lem:signed} again. This proves the assertion about
+the original consecutive minor.
+
+For a bound valid also at a possible integer coincidence, reduce
+$\epsilon$ if needed to $0<\epsilon<1/2$, take
+$r=\lceil r_c+\epsilon\rceil$, and suppose the original
+sequence is $\mathrm{PF}_r$. Tilt by $s_n$ and add to $X$
+an independent binomial with $n^4$ trials and success probability
+$p(v)$ satisfying $p(v)(1-p(v))=v$, $p(0)=0$, for
+$0\le v\ll 1$. This convolution preserves $\mathrm{PF}_r$.
+Indeed each Bernoulli factor gives a nonnegative bidiagonal
+Toeplitz matrix with all minors nonnegative, and Cauchy--Binet
+applies to the finite bands. Further positive exponential tilts
+also preserve the signs.
+
+Use the same construction for the sum, replacing $\E X$ by
+its new mean and replacing $g_n(z)$ by
+\begin{align*}
+ g_{n,v}(z)
+ &=g_n(z)+n^3\left[
+     \log\big(1+p(v)(e^{z/n^{3/2}}-1)\big)
+                                  -p(v)z/n^{3/2}\right]\\
+ &=g_n(z)+v z^2/2+O_D(n^{-3/2}).
+\end{align*}
+The last estimate holds analytically for bounded $z$ and $v$
+in a fixed small complex neighborhood of zero. Use
+$\gamma=\sqrt{\rho/(V+v)}$. The extracted zeros are unchanged,
+the sharp real bound follows by the same binomial expansion,
+and \eqref{eq:weak} follows from the tilted original factor,
+since the two summands stay independent under any common tilt.
+Thus the tuned point varies in $C^1$ with $v$ as in Section~\ref{sec:tune},
+\[
+    a_{n,v}(\rho)\longrightarrow
+                 y_*\sqrt{(V+v)/\rho}
+      \quad\text{in } C^1,\quad
+    \partial_v a_{n,v}(\rho)\longrightarrow 1/V
+             \quad\text{as }(\rho,v)\to(\rho_*,0),\ n\to\infty .
+\]
+In \eqref{eq:btune}, $b$ starts at most at
+$3/2-\epsilon+o(1)$ and stays bounded at $v=0$. We can therefore
+choose $0\le v=O(1/r)$ with
+\[
+        r(a_{n,v}(\rho)-2-\zeta r^{-2/3})=3/2-\epsilon/2 .
+\]
+The new tilted sequence then has a strictly negative consecutive
+minor at the nearest integer index by the same signed estimate.
+This contradicts $\mathrm{PF}_r$. Monotonicity of the property
+in $r$ proves the claim for all larger orders. The two-sided
+bounds for every $\epsilon>0$ are equivalent to the floor
+statement.
+\end{proof}
+
+\section{An explicit integer test by two arcsine averages}\label{sec:average}
+The location can be expressed using two contour averages of the
+finite regular logarithm, without solving the contour equation
+numerically. This also gives a quantitative version of
+Theorem~\ref{th:airy}. Write angle brackets in this section for
+the probability average of $u=\cos\theta$, $0\le\theta\le\pi$,
+under $d\theta/\pi$. Define
+\begin{equation}\label{eq:moments}
+ \Theta_n=-\frac{i y_n}{2}
+                \left\langle u\,g_n'(i y_n u)\right\rangle ,
+ \qquad
+ Q_n^*=\left\langle(1+u)g_n''(i y_n u)\right\rangle ,
+ \qquad H_n=n\Theta_n .
+\end{equation}
+Both averages use the analytic quotient with the first two
+zeros removed. In particular the integrands are regular up to
+the endpoints. We have $\Theta_n\to\rho_*$,
+$Q_n^*\to V>0$ and $\Theta_n$ real. Use the cube root near
+the positive real axis. Put
+\begin{equation}\label{eq:S}
+ S_n=H_n
+     -\zeta\left(\frac{n y_n^2}4\right)^{1/3}
+                              \Re\big((Q_n^*)^{1/3}\big)
+     -\frac32+\frac{2\zeta^2}{15H_n^{1/3}} .
+\end{equation}
+
+\begin{theorem}\label{th:power}
+For every positive sequence $\delta=o(1)$ satisfying
+$n\delta/\log n\to\infty$, for all sufficiently large $n$
+all admissible minors through order $S_n-\delta$ are strictly
+positive and $\mathrm{PF}_r$ fails for every integer
+$r\ge S_n+\delta$. Whenever $S_n+\delta\le r\le S_n+1-\delta$
+there is a negative consecutive minor at $j_{n,r}$.
+In particular $R_n=\lfloor S_n+O(n^{-1}\log n)\rfloor$.
+\end{theorem}
+
+The last conclusion and the analogous one for strict positivity
+follow by contradiction along any subsequence where the distance
+to the threshold in units of $n^{-1}\log n$ diverges. One may
+enlarge the fixed error constant to avoid equality at either
+endpoint.
+
+\subsection{Rates for the regular part and the transport}
+Let $V_n=g_n''(0)$ and $\kappa_n=g_n'''(0)$. From
+\eqref{eq:product}, with the quadratic removed as in
+\eqref{eq:analytic}, on fixed complex disks of radius less than
+$y_\diamond$ we have
+\begin{equation}\label{eq:cubic}
+ g_n(z)= V_n z^2/2+\kappa_n z^3/6+O(n^{-1}\log n),
+ \qquad V_n=V+O(n^{-1/2}),\qquad
+           \kappa_n=O(n^{-1/2}).
+\end{equation}
+All analytic estimates hold with any fixed number of derivatives
+on slightly smaller neighborhoods.
+For the binomial modification above the same statement holds
+with $V_n$ replaced by $V_n+v$, uniformly in a fixed
+neighborhood of $v=0$.
+
+We may now set $\gamma=\sqrt{\rho/V_n}$, and for the modified
+family $\gamma=\sqrt{\rho/(V_n+v)}$. This leaves $\xi$,
+$a_n$, the tuned tilt, and the index unchanged. In fact if
+$\gamma$ is multiplied by $\tau=1+o(1)$, replace $f$ by
+$f/\tau$, $h$ by $\tau h$, and $K$ by $K-\log\tau$,
+and use uniqueness in \eqref{eq:se}. We use this normalization
+until Section~\ref{sec:negative}.
+
+By \eqref{eq:cubic}, for all small $t$ we have
+$f-\mathrm{id}=O(n^{-1/2})$ by the contraction.
+Consequently $\partial_t\Re\xi=O(n^{-1/2})$ and
+$t_n(\rho)=O(n^{-1/2})$, with fixed derivatives in $\rho$.
+This last assertion also follows by analytic implicit inversion
+after complexifying the real analytic equation
+$\Im\xi=0$, using
+$(\xi(t,\rho)-\overline{\xi(\bar t,\bar\rho)})/(2i)$.
+When $t=O(n^{-1/2})$, write
+$d=\kappa_n\gamma^3/(6\rho)$. Then
+\begin{align}
+ W(u)&=-u^2/2-i d u^3+O(n^{-1}\log n),\nonumber\\
+ f(u)&=u-i d(u^2+2)+O(n^{-1}\log n).              \label{eq:f1}
+\end{align}
+For the second line, substitute the indicated approximation
+in the contraction. In its linearization the operator
+\[
+       G\longmapsto uG(u)-
+           2\int\frac{G(u)-G(v)}{u-v}\,d\mu(v)
+\]
+takes $u^2+2$ to $u^3$. The residual is $O(n^{-1}\log n)$,
+including the $O(h^2)$ sine error.
+At the tuned tilt, $\Re f(a_n)=y_n/\gamma$ and the first
+correction in \eqref{eq:f1} is purely imaginary on the real
+axis. Thus with all fixed real derivatives,
+\begin{equation}\label{eq:shape}
+       a_n(\rho)=y_n\sqrt{V_n/\rho}+O(n^{-1}\log n).
+\end{equation}
+For the derivative assertion one can complexify the real part
+as above, using $|t_n|=O(n^{-1/2})$ on the smaller complex
+neighborhood. In particular $c_n=1+O(n^{-1}\log n)$.
+The statements have the same uniform versions under the small
+binomial perturbation.
+
+\subsection{The edge equations and the derivative of the tuned point}
+We establish
+\begin{equation}\label{eq:mass}
+      r_0=H_n+O(n^{-2}),\qquad
+      \frac{r_0^{1/3}}{c_n}
+        =\left(\frac{ny_n^2}{4}\right)^{1/3}
+                      \Re\big((Q_n^*)^{1/3}\big)+O(n^{-8/3}).
+\end{equation}
+The following derivation keeps the sine interaction. For
+$\rho$ near $r_0/n$, take the tuned tilt and put
+\[
+   A=f(-2),\quad B_+=f(2),\qquad
+   t+i\gamma f(2)=m+i d_+,\quad m,d_+\in\R,\quad d_+>0 .
+\]
+Then $t+i\gamma A=m-i d_+$ by reflection.
+In this subsection $m$ denotes a real midpoint.
+Let $S(z)=\sqrt{(z-A)(z-B_+)}$ be the branch at infinity
+asymptotic to $z$, and set
+\[
+ G(z)=\int\frac{d\mu(v)}{z-f(v)},\qquad
+ U(z)=W'(z)+2\int\left[h\cot\big(h(z-f(v))\big)
+                          -\frac1{z-f(v)}\right]d\mu(v).
+\]
+The difference $U-W'$ is analytic and $O(n^{-3})$ on the
+relevant disk, also after one derivative in $\rho$.
+
+The quotient $(U+2G)/S$, defined first on a contour
+$\Gamma=f(\{|u|=B_0\})$ around both endpoints, extends
+analytically to its interior. Indeed differentiation of
+\eqref{eq:se}, for $u$ off $[-2,2]$, and
+$\int(u-v)^{-1}d\mu(v)=(u-\sqrt{u^2-4})/2$ give
+\begin{equation}\label{eq:jump}
+        U(f(u))+2G(f(u))=-\sqrt{u^2-4}/f'(u).
+\end{equation}
+After division by $S(f(u))$, the right side is
+\[
+  -\frac1{f'(u)}
+      \left(\frac{f(u)-f(2)}{u-2}
+            \frac{f(u)-f(-2)}{u+2}\right)^{-1/2}.
+\]
+Both divided differences are uniformly near one and the branch
+is fixed by continuation from the identity on $\Gamma$.
+This proves the extension, including the endpoints.
+
+Since $G/S\sim z^{-2}$ at infinity, integrating this analytic
+extension against $1$ and $z$ yields
+\begin{equation}\label{eq:mom-contact}
+ \frac1{2\pi i}\int_\Gamma \frac{U(z)}{S(z)}\,dz=0,\qquad
+ \frac1{2\pi i}\int_\Gamma \frac{z U(z)}{S(z)}\,dz=-2 .
+\end{equation}
+For any analytic numerator the integral with $1/S$ is its
+arcsine average on the segment $[A,B_+]$.
+Indeed $1/S$ is the Cauchy transform of the affine arcsine
+law there, and that segment is inside $\Gamma$ since the contour
+is close to the circle of radius $B_0>2$.
+Subtract the midpoint multiple of the first equation from
+the second and insert
+$W'(z)=i\gamma(g_n'(t+i\gamma z)-g_n'(t))/\rho$.
+This gives
+\[
+       \rho=F(m,d_+)+O(n^{-3}),\qquad
+       F(m,d)=-\frac{i d}2
+                         \left\langle u g_n'(m+i d u)\right\rangle .
+\]
+The error is $O(n^{-3})$ also in $C^1$ in $\rho$ by analytic
+dependence. At $\rho=r_0/n$ we have $m=0$ and $d_+=y_n$.
+This proves the first formula of \eqref{eq:mass}.
+
+We now work at this latter parameter and write $y=y_n$,
+$Q=Q_n^*$. Cauchy evaluation of the extension in
+\eqref{eq:jump} at $B_+$ gives
+\begin{align}
+  -\sqrt{2\gamma/y}\, f'(2)^{-3/2}
+   &=\frac1{2\pi i}\int_\Gamma
+     \frac{U(z)-U(B_+)}{(z-B_+)S(z)}\,dz\notag\\
+   &=-\frac{\gamma^2}{\rho}
+         \left\langle \frac{g_n'(iy)-g_n'(iyu)}{iy(1-u)}
+                                               \right\rangle
+                           + O(n^{-3})
+     =-\frac{\gamma^2}{\rho} Q+O(n^{-3}).            \label{eq:fpedge}
+\end{align}
+Here $2G(z)/((z-B_+)S(z))$ and the subtracted constant
+integrate to zero by decay at infinity. In the last equality
+use
+\[
+      \left\langle\frac{H(1)-H(u)}{1-u}\right\rangle
+                       =\left\langle (1+u)H'(u)\right\rangle ,
+\]
+obtained by integration by parts with $\cot(\theta/2)$.
+
+Reflection and a further integration by parts give
+\[
+   F_m(0,y)=\tfrac y2\Im Q,\qquad
+   F_d(0,y)=\tfrac y2\Re Q .
+\]
+For the second identity use
+$\langle u g_n'(iyu)\rangle
+       =iy\langle(1-u^2)g_n''(iyu)\rangle$.
+Differentiate the tuned identity $t+i\gamma f(a_n)=iy$
+at $a_n=2$ to find $m'+i d_+'=-i\gamma f'(2) a_n'$,
+where the endpoint derivatives and $a_n'$ are in $\rho$.
+It follows that
+\[
+       1=-\frac y2\Re\big(Q\gamma f'(2)\big)a_n'+O(n^{-3}),
+       \qquad
+       \gamma f'(2)=(2/y)^{1/3}(\rho/Q)^{2/3}+O(n^{-3}).
+\]
+The second relation is \eqref{eq:fpedge}. The branch is fixed
+by $f'(2)\to1$. Multiplying the first relation by
+$(n\rho)^{1/3}/(-\rho a_n')$ proves the second formula
+in \eqref{eq:mass}.
+
+\subsection{The adjacent Hermite zeros to one further order}
+For $k=0,1$ put $\alpha_k=k+1/2$ and
+\[
+     h_k(b)=\frac{p_{r+k}(2+\nu^2\zeta+\nu^3 b)}
+                 {\nu\mathcal A_r(2+\nu^2\zeta+\nu^3 b)\Ai'(\zeta)} .
+\]
+On each fixed bounded complex $b$-set,
+$h_k(b)=b-\alpha_k+O(\nu)$ by \eqref{eq:airy}.
+It has a unique zero $\beta_k$ in a small fixed disk about
+$\alpha_k$, which is real by conjugation. We claim
+\begin{equation}\label{eq:beta}
+    \beta_k=\alpha_k-\frac{\zeta^2}{20}\nu
+                 -\frac{\alpha_k\zeta}{6}\nu^2+O(\nu^3).
+\end{equation}
+In \eqref{eq:airy}, use $z=w+\alpha_k\nu$ and keep the two
+next terms of the same Taylor expansion. For
+$\xi=2+\nu^2 z$ this gives
+\[
+ Y(w)=\frac{p_{r+k}(\xi)}{\mathcal A_r(\xi)}
+       =\Ai(w)+\nu^2 Y_2(w)+\nu^3 Y_3(w)+O(\nu^4),
+\]
+locally uniformly with derivatives. Indeed the Taylor expansion
+on $|t|\le2\log r$ has a remainder after order three bounded by
+$C\nu^4(1+|t|^{20})$ times a fixed Gaussian on the vertical
+line. The outer contribution is smaller than any fixed power
+of $\nu$. Stirling's expansion for the prefactor is used through
+order $1/r$. Each coefficient is a finite sum of polynomials
+in $w$ times derivatives of $\Ai(w)$, since monomials in the
+integration variable simply differentiate the Airy function.
+In particular they decay along the positive real axis, as do
+their derivatives. The order-one term in $\nu$ cancels by
+the shift just made.
+
+The Hermite differential equation yields the exact identity
+\[
+  Y''(w)=\left(w+\frac{\nu^2}4(w+\alpha_k\nu)^2\right)Y(w).
+\]
+Writing $L=D^2-w$ we obtain
+\[
+       L Y_2=w^2\Ai(w)/4,\qquad L Y_3=\alpha_k w\Ai(w)/2 .
+\]
+Direct differentiation shows
+\[
+   Y_2=\frac{w^2\Ai'-w\Ai}{20}+C_2\Ai,\qquad
+   Y_3=\frac{\alpha_k w\Ai'}6+C_3\Ai .
+\]
+Indeed the particular solutions displayed decay together
+with their derivatives, and the Wronskian with $\Ai$ for
+each homogeneous difference is constant and tends to zero.
+The zero in $w$ near $\zeta$ is therefore
+$\zeta-\nu^2\zeta^2/20-\nu^3\alpha_k\zeta/6+O(\nu^4)$
+by the simple-zero expansion, proving \eqref{eq:beta}.
+On bounded complex disks containing both roots the analytic
+quotients satisfy
+\begin{equation}\label{eq:beta-h}
+         h_k(b)=(b-\beta_k)A_k(b),
+       \qquad A_k=1+O(\nu),\qquad A_k'=O(\nu).
+\end{equation}
+These follow by division on a larger circle, the maximum
+principle, and Cauchy's estimate. The $A_k$ are real on the
+real axis.
+
+\subsection{Parity improves the signed error at a bounded shift}
+Let $b=r(\xi-2-\zeta r^{-2/3})$ be bounded and
+$r/n\to\rho_*$. Here $b$ is the scalar shift, and $b(u)$
+continues to denote the analytic correction from Section~\ref{sec:signed}.
+Suppose $t,\eta=O(n^{-1/2})$. This holds at the
+tuned tilt, including the small binomial perturbation used
+below. It also holds at the tilts $J_n(t)=j$ of the lower bound
+when $b$ is bounded, by \eqref{eq:cross}, the lower bound on
+$\partial_t\Im\xi$ and the formula for $\eta$.
+We claim that \eqref{eq:main} sharpens to
+\begin{align}
+ \frac{c_r c_{r+1}\mathcal I_r\,\Re\xi}
+      {C^r e^{r^2(\ell-K_0)+r b_0}
+                \nu^2|\mathcal A_r(\xi)\Ai'(\zeta)|^2}
+  &=\Re\big(h_1(b)\overline{h_0(b)}\big)
+           + O(n^{-1}\log n)+
+                       O(n^{-1/2})|\Im b|.       \label{eq:parity}
+\end{align}
+
+To prove this, \eqref{eq:f1} gives
+\begin{align*}
+       K(u,v)&=-i d(u+v)+O(n^{-1}\log n),\\
+       b(u)&=i(\eta-2d)u+O(n^{-1}\log n),
+\end{align*}
+since $\xi-\bar\xi=O(1/r)$.
+The terms displayed are imaginary and odd on the real axis.
+In the smooth truncation of Section~\ref{sec:signed}, $Q_r(-Y)=\overline{Q_r(Y)}$.
+The proof of Lemma~\ref{lem:sob} therefore bounds every fixed
+Gaussian derivative of $Q_r$ in Hilbert--Schmidt norm by
+$O(n^{-1/2})(1+\langle|H_r|^2\rangle_{\rm arc})$,
+and that of its real part by the same bound with
+$O(n^{-1}\log n)$. Here the brackets with subscript
+$\mathrm{arc}$ refer to \eqref{eq:res}. For the real part one
+uses only the remainders in the last two displays, which are
+analytic with these bounds on the fixed complex disks.
+By the chain rule and exponential integrability, the $L^2$
+norms of every fixed derivative of $\Re(e^{Q_r}-1)$ are
+$O(n^{-1}\log n)$ and those of $\Im e^{Q_r}$ are
+$O(n^{-1/2})$. For example
+$e^{Q_r}-1-Q_r=Q_r^2\int_0^1(1-s)e^{sQ_r}\,ds$ has two
+small factors even after differentiation.
+
+Write $D$ for the Gaussian degree of a complementary pair
+$J=(k,l)$ in \eqref{eq:lap} at $m=r$.
+Then $P_I(-Y)=(-1)^D P_I(Y)$ by Hermite parity. The derivative
+projection bound thus gives, for arbitrarily large fixed $A$,
+\[
+  (1+D)^A|\E_r[P_I(e^{Q_r}-1)]|\le
+     \begin{cases} O(n^{-1}\log n)&D\ \text{even},\\
+                   O(n^{-1/2})&D\ \text{odd}.
+     \end{cases}
+\]
+By \eqref{eq:all}, each
+$p_j(\xi)/(\nu \mathcal A_r(\xi))$ as an analytic function
+of $b$ is $O(1+|r-j|)$ on a larger bounded disk. Its derivative
+satisfies the same bound. For odd $D$, $k,l$ have the same
+parity. The determinant $D_J$ then vanishes on the real
+$b$-axis. After division by $|\nu\mathcal A_r(\xi)|^2$, the
+numerator consists of the two corresponding normalized
+polynomials and their conjugates up to signs, so its derivative
+bound gives
+\[
+   |D_J|\le C(1+D)^2|\nu\mathcal A_r(\xi)|^2
+     \begin{cases}1&D\ \text{even},\\|\Im b|&D\ \text{odd}.
+     \end{cases}
+\]
+The relative tail estimates of Section~\ref{sec:signed} are exponentially
+small. Summation over pairs proves \eqref{eq:parity}.
+
+\subsection{Comparison with the two real thresholds}
+Put $S_{n,k}=S_n+1-k$ for $k=0,1$ and
+$b_{\rm re}(r)=r(a_n(r/n)-2-\zeta r^{-2/3})$.
+For $r-S_n=O(1)$ we have
+\begin{equation}\label{eq:crossings}
+     b_{\rm re}(r)-\beta_k
+        =(1+o(1))(S_{n,k}-r)+O(n^{-1}\log n).
+\end{equation}
+Here $\beta_k$ is at order $r$. To check the computation, set
+$N_0=r_0$ and $q=(r-N_0)/N_0=O(n^{-2/3})$.
+By \eqref{eq:shape},
+\[
+       a_n(r/n)=2-c_n q+\tfrac34 q^2
+                       +O(q^2(\log n)/n+|q|^3).
+\]
+The matching point from \eqref{eq:beta}
+is
+\[
+    X_k(r)=2+\zeta r^{-2/3}+\frac{\alpha_k}{r}
+          -\frac{\zeta^2}{20r^{4/3}}
+          -\frac{\alpha_k\zeta}{6r^{5/3}} .
+\]
+At $r=S_{n,k}$, which by \eqref{eq:mass} equals
+\[
+       N_0-\zeta N_0^{1/3}/c_n-\alpha_k
+                 +2\zeta^2/(15N_0^{1/3})+O(n^{-2}),
+\]
+both $a_n(r/n)$ and $X_k(r)$ expand as
+\[
+   2+\zeta N_0^{-2/3}+\alpha_k N_0^{-1}
+     +\frac{37\zeta^2}{60}N_0^{-4/3}
+     +\frac{3\alpha_k\zeta}{2}N_0^{-5/3}
+     +O(n^{-2}\log n),
+\]
+using $c_n=1+O(n^{-1}\log n)$. The derivative in $r$ of
+$r(a_n(r/n)-X_k(r))$ tends to $-1$ throughout bounded
+neighborhoods of this point. Since $r$ times the neglected
+Hermite error is $O(r^{-1})$, this proves \eqref{eq:crossings}.
+In particular no degree-dependent term of order $N_0^{-2/3}$
+remains in the order threshold.
+
+\begin{proof}[Proof of Theorem~\ref{th:power}]
+We have $S_n-r_c=o(1)$ by \eqref{eq:mass} and
+\eqref{eq:expand}. For the lower bound, a putative failure
+with $r\le S_n-\delta$ must therefore have $r-S_n\to0$
+by Theorem~\ref{th:airy}. The earlier argument at
+\eqref{eq:necessary} applies. At these orders
+$b_{\rm re}(r)\to3/2$. For the tilts $J_n(t)=j$ with unbounded $|b|$,
+that earlier proof still gives positivity. Indeed
+\eqref{eq:real-c} with constant $3/2+\epsilon/2$ replaced
+by any fixed constant smaller than $3/2$ gives exactly the
+same conclusions except in the last case, bounded $b$.
+
+In this last case write $b=x+i y'$.
+By the derivative estimate after \eqref{eq:cubic},
+\[
+     |x-b_{\rm re}(r)|\le O(n^{-1/2})|y'|.
+\]
+Now $x\to3/2$, and \eqref{eq:crossings} gives
+$b_{\rm re}(r)-\beta_1\ge\delta/2$.
+The product $A_1(b)\overline{A_0(b)}$ from
+\eqref{eq:beta-h} has real part $1+O(\nu)$ and imaginary
+part $O(\nu |y'|)$, since the factors are real on the real
+axis. Consequently
+\[
+   \Re(h_1(b)\overline{h_0(b)})
+       \ge c\big(\delta+(y')^2\big)
+                       -O(n^{-1/2})|y'|.
+\]
+In fact the real part of $(b-\beta_1)(\bar b-\beta_0)$ is
+$(x-\beta_1)(x-\beta_0)+(y')^2$ with $x-\beta_0\to1$,
+and its imaginary part is $O(|y'|)$. In \eqref{eq:parity},
+absorb the terms $O(n^{-1/2})|y'|$ by half of
+$c(y')^2$ and $O(n^{-1}\log n)=o(\delta)$. This proves strict
+positivity for every imaginary displacement, and thereby the
+lower bound.
+
+For $S_n+\delta\le r\le S_n+1-\delta$, at the tuned index
+the real $b$ lies between $\beta_0+\delta/2$ and
+$\beta_1-\delta/2$ by \eqref{eq:crossings}. Their separation
+tends to one, so \eqref{eq:beta-h} gives a negative product
+of magnitude at least $c\delta$. The error in \eqref{eq:parity}
+is $o(\delta)$. This proves the direct negative minor.
+For $r=\lceil S_n+\delta\rceil$ the unperturbed real $b$
+is bounded and at most $\beta_1-\delta/2$. As in the proof of
+Theorem~\ref{th:airy}, varying a binomial variance parameter
+$v=O(1/r)$ makes $b=\beta_1-\delta/4$. The estimates in this
+section apply uniformly at that tilt. The negative product is
+again of magnitude at least $c\delta$ and contradicts
+$\mathrm{PF}_r$. This proves all assertions.
+\end{proof}
+
+
+\section{Cancellation of the first model-dependent corrections}
+\label{sec:sharpint}
+
+We refine Theorem~\ref{th:power} through order $1/n$ by computing
+the signed error and optimizing over the coefficient index.
+The only additional model data are the finite averages and
+the cubic approximation \eqref{eq:cubic}.
+
+\begin{theorem}\label{th:sharpint}
+With $S_n$ as in \eqref{eq:S}, put
+\begin{equation}\label{eq:sharps}
+  \widehat S_n=S_n+\frac1{H_n}\left(
+       \frac{3\zeta^3}{175}-\frac9{560}\right),\qquad
+  \omega_n=n^{-4/3}\log n .
+\end{equation}
+Then
+\[
+                R_n=\left\lfloor\widehat S_n+O(\omega_n)\right\rfloor .
+\]
+More precisely, there is an absolute constant $C_*>0$ such
+that for large $n$ all admissible minors through order
+$\widehat S_n-C_*\omega_n$ are strictly positive, and
+$\mathrm{PF}_r$ fails for every integer $r\ge\widehat S_n+C_*\omega_n$.
+For $\widehat S_n+C_*\omega_n\le r\le\widehat S_n+1-C_*\omega_n$,
+an explicitly specified consecutive minor of the original sequence
+is negative.
+\end{theorem}
+
+Relative to the two finite averages, the coefficient of
+$(\log n)/n$ is zero and that of $1/n$ is
+$(3\zeta^3/175-9/560)/\rho_*$. Expanding the averages themselves
+can introduce further terms.
+
+\subsection{The regular part and the real tuning}
+
+Use $\gamma=\sqrt{\rho/V_n}$, $d=\kappa_n\gamma^3/(6\rho)$, and
+write
+\[
+ \mathcal R_n(z)=g_n(z)-V_n z^2/2-\kappa_n z^3/6=O(n^{-1}\log n).
+\]
+We work throughout at the \emph{same tuned tilt} $t=t_n(\rho)$
+for each order, so that $\xi=a_n(\rho)$ is real while
+\[
+                     \eta=2h(J_n(t)-j)
+\]
+can vary with the index. At the end we justify this choice for
+all possible failing indices. Assume $r-S_n=O(1)$, and write
+$\chi_r=r(\xi-2-\zeta r^{-2/3})$ for the real shift. We use
+\[
+ B_n=\frac1{V_n}\left\langle(2u^2-1)g_n''(i y_nu)\right\rangle
+                       =O(n^{-1}\log n),
+\]
+where brackets denote the arcsine average of \eqref{eq:moments}. The
+terms $V_n$ and $\kappa_n$ contribute zero. From
+\eqref{eq:mass} and the integration by parts used there,
+\begin{equation}\label{eq:sharp-c}
+ \frac1{c_n}-1=4d^2+\frac{B_n}3+O(n^{-3/2}\log n).
+\end{equation}
+Indeed, $2\gamma=y_n+O(n^{-2/3})$ by \eqref{eq:shape} since
+$\xi=2+O(n^{-2/3})$. Also $4\Theta_n/y_n^2=2\langle(1-u^2)g_n''(i y_nu)\rangle
+=V_n+O(n^{-1}\log n)$. The difference of $Q_n^*$ and this
+quantity has real part $V_n B_n$ and imaginary part
+$\kappa_n y_n/2+O(n^{-1}\log n)$. Taking the real part of
+the cube root of the ratio gives \eqref{eq:sharp-c}, since
+$\kappa_n^2y_n^2/(36V_n^2)=4d^2+O(n^{-3/2}\log n)$. In using
+\eqref{eq:mass} here, replacing $r_0$ by $H_n$ in the ratio costs
+$O(n^{-3})$.
+
+For an analytic function $G$ put
+\[
+  G^{[1]}(u,v)=\frac{G(u)-G(v)}{u-v},\qquad
+  \mathcal L G=uG-2\int G^{[1]}(u,v)\,d\mu(v).
+\]
+Use $\Pi$ to remove a constant term, as in Section~\ref{sec:signed}. Define $H$
+by
+\begin{equation}\label{eq:linearH}
+       \Pi\mathcal L H=\Pi W_D,\qquad
+       W_D(u)=\mathcal R_n(i\gamma u)/\rho .
+\end{equation}
+The linearized contraction in Section~\ref{sec:signed} gives a unique solution
+on a fixed disk of radius larger than $B''$, with
+$H=O(n^{-1}\log n)$.
+
+In these coordinates the expansion through the next order is
+\begin{align}
+ t&=-6\gamma d+O(n^{-1}\log n),\notag\\
+ f(u)&=u-i d(u^2+2)+d^2(10u-5u^3/2)+H(u)+O(n^{-3/2}\log n),\notag\\
+ K(u,v)&=-i d(u+v)
+       +d^2\big(10-2u^2-2v^2-\tfrac32uv\big)
+ \notag\\ &\hspace{12mm}+H^{[1]}(u,v)+O(n^{-3/2}\log n).                          \label{eq:sharp-f}
+\end{align}
+For the first line use $t=\gamma\Im f(\xi)$ and the first-order
+expansion \eqref{eq:f1}, with $O(n^{-1}\log n)$ error by
+\eqref{eq:cubic}. Indeed the first contraction estimate and
+implicit tuning give $f-\mathrm{id},t=O(n^{-1/2})$, and
+$\xi=2+O(n^{-2/3})$. Thus
+\[
+  W(u)=-u^2/2-i d u^3+18d^2 u^2+W_D(u)+O(n^{-3/2}\log n).
+\]
+On inserting $u-i d(u^2+2)$ in \eqref{eq:se}, the quadratic
+forcing for the next correction, modulo a constant, is
+\begin{align*}
+ &d^2\left(\tfrac12(u^2+2)^2-3u^2(u^2+2)
+                  +18u^2+\int(u+v)^2\,d\mu(v)\right)
+    \\ &\hspace{16mm}=d^2(15u^2-5u^4/2)+\text{constant}.
+\end{align*}
+Its inverse under $\Pi\mathcal L$ is $d^2(10u-5u^3/2)$.
+This proves the second line by the uniform contraction. The
+logarithm of the divided difference gives the last line since
+$h^2=O(n^{-3})$. All analytic remainders are uniform on slightly
+smaller fixed neighborhoods with the original cutoff margins.
+
+\subsection{A signed Gaussian functional at the two contacts}
+
+For any symmetric observable $Y$ of the eigenvalues define
+\[
+ \mathfrak T_r(Y)=
+      \frac{\xi c_r c_{r+1}}{\nu^2|\mathcal A_r(\xi)\Ai'(\zeta)|^2}
+                  \E_r[\mathcal P_r Y],
+       \qquad \nu=r^{-1/3}.
+\]
+Write $S(\phi)=\int\phi\,d\Lambda_r$, using the smooth cutoff of
+Section~\ref{sec:signed}. We use either contact, denoted by
+\[
+ \alpha\in\{1/2,3/2\},\qquad s=2\alpha-2\in\{-1,1\},
+                \qquad \chi_r=\alpha+O(\nu).
+\]
+For $\phi$ analytic on a fixed disk of radius above $B''$,
+put
+\[
+ \phi_j=\frac1\pi\int_0^\pi\phi(2\cos\theta)\cos(j\theta)\,d\theta,
+ \quad
+ E(\phi)=\sum_{\substack{j>0\\2\mid j}}\phi_j,\quad
+ A(\phi)=\sum_{\substack{j>0\\2\mid j}}j\phi_j,\quad
+ O(\phi)=\sum_{\substack{j>0\\2\nmid j}}j\phi_j .
+\]
+All sums converge absolutely.
+
+\begin{lemma}\label{lem:sharplin}
+In the stated range the following limits hold:
+\begin{align}
+ \mathfrak T_r(S(\phi))&\longrightarrow
+             \mathfrak L_1(\phi)=-s A(\phi),\notag\\
+ \mathfrak T_r(S(\phi)S(\psi))&\longrightarrow
+          \mathfrak L_2(\phi,\psi)\notag\\
+   &=2\big[A(\phi)A(\psi)-O(\phi)O(\psi)
+          +s\{E(\phi)A(\psi)+A(\phi)E(\psi)\}\big].
+                                              \label{eq:sharpL}
+\end{align}
+The second limit acts linearly on a general analytic two-variable
+kernel integrated against $\Lambda_r\otimes\Lambda_r$.
+The errors are $O(\nu)$ uniformly on bounded families analytic
+on a common disk or bidisk with a fixed margin beyond $B''$.
+Here boundedness refers to the supremum norm on that domain.
+\end{lemma}
+
+\begin{proof}
+We first establish a continuity bound. For all fixed bounded real
+$\chi_r$, the normalized coefficients multiplying
+$\E_r[P_I Y]$ in \eqref{eq:lap} are at most $C(1+D)^4$,
+where $D$ is the Gaussian degree there. This follows from
+\eqref{eq:all} since $|\Ai(\zeta+\nu\chi_r)|=O(\nu)$.
+The projection bound in Section~\ref{sec:signed} and summation over pairs give
+\begin{equation}\label{eq:sharpcont}
+ |\mathfrak T_r(Y)|\le C
+       \sum_{j=0}^{16}(\E_r\|D^jY\|_{\rm HS}^2)^{1/2}.
+\end{equation}
+The resolvent and derivative estimates of Lemma~\ref{lem:sob}
+bound the right hand side for the observables of this lemma by a
+constant times the analytic norm of the function or kernel on a
+circle or two circles strictly outside the cutoff. In particular
+we may pass from polynomials to bounded analytic families by
+uniform Taylor approximation. For a fixed-degree polynomial we
+can remove the cutoff with exponentially small error. Indeed the
+functions agree on $\max|t_i|\le B$, and bounded-degree polynomial
+moments outside cost only a fixed power of $r$ before applying
+\eqref{eq:count}, \eqref{eq:abs} and Cauchy--Schwarz.
+Also
+\[
+                 \E_r S(\phi)=O(1/r),\qquad
+                 \E_r|S(\phi)|^2=O(1)
+\]
+by the resolvent bounds, with or without the cutoff for fixed
+polynomials.
+
+It remains to compute the first two derivatives for a polynomial
+$\phi$. Use a formal variable $z$ through degree two, so no
+integrability of a full exponential of a polynomial is needed.
+Let $q_j(t;z)$ be the orthogonal polynomial with leading
+coefficient $c_j$ for the one-variable Gaussian weight multiplied
+by $e^{z\phi(t)}$, using the bilinear pairing. The construction is
+formal Gram--Schmidt with invertible constant terms. For $j=r,r+1$
+write
+\[
+ q_j(t;z)=p_j(t)+\sum_{h=1}^j a_{j,h}(z)p_{j-h}(t).
+\]
+If the degree of $\phi$ is $D_0$, the coefficient of $z^m$
+in $a_{j,h}$ vanishes for $h>mD_0$, by the three-term recurrence
+and orthogonality, inductively in $m$. For the remaining fixed
+offsets we claim, coefficientwise through degree two,
+\begin{equation}\label{eq:sharptoe}
+ a_{j,h}(z)=[w^h]\exp\!\left(-z\sum_{k\ge1}\phi_k w^k\right)
+                   +O(r^{-1}).
+\end{equation}
+Indeed multiplication by $t$ in the $p_j$ basis has off-diagonal
+entries $\sqrt{(j+1)/r}$ and $\sqrt{j/r}$. In the fixed window
+around $r$ these equal $1+O(1/r)$. Thus the orthogonality
+condition against $p_{j-h}$ becomes vanishing, up to $O(r^{-1})$,
+of the positive coefficients of
+\[
+ \left(1+\sum_{h\ge1}a_{j,h}(z)w^h\right)
+           \exp\big(z\phi(w+w^{-1})\big).
+\]
+At each positive order in $z$ these conditions determine the new
+coefficients with identity matrix, since the zero-order weight is
+one. The Laurent expansion
+$\phi(w+w^{-1})=\phi_0+\sum_{k>0}\phi_k(w^k+w^{-k})$
+gives \eqref{eq:sharptoe}.
+
+The extension of \eqref{eq:airyshift} to each fixed integer offset
+$k$, with error $O(\nu)$, follows by the same Airy integral
+expansion or by a finite number of backward Hermite recurrences.
+Define
+\[
+ G_\pm=\exp\!\left(-z\sum_{h\ge1}(\pm1)^h\phi_h\right),\qquad
+ L_\pm=-z\sum_{h\ge1}(\pm1)^h h\phi_h .
+\]
+Combining that extension, parity and \eqref{eq:sharptoe} gives for
+$k=0,1$
+\[
+ \frac{(\pm1)^{r+k}q_{r+k}(\pm\xi;z)}
+                {\nu\mathcal A_r(\xi)\Ai'(\zeta)}
+      =G_\pm(\alpha-k-1/2+L_\pm)+O(\nu).
+\]
+Apply the two-point Vandermonde identity \eqref{eq:lap} with the
+modified orthogonal polynomials and the modified weight. Only the
+base pair survives expectation by orthogonality. Its denominator
+$-2\xi$ cancels the normalization up to the factor $1/2$, giving
+\begin{align*}
+ \mathfrak T_r(e^{z S(\phi)})
+   &=(\E_r e^{z S(\phi)})G_+G_-
+                  \left(s\frac{L_++L_-}{2}+L_+L_-\right)
+                   +O(\nu)\\
+   &=e^{-2zE(\phi)}
+       \left(-s z A(\phi)+z^2\{A(\phi)^2-O(\phi)^2\}\right)
+                   +O(\nu) .
+\end{align*}
+These are identities through order two with coefficientwise
+errors. The constant product $(\alpha-3/2)(\alpha-1/2)$ vanishes,
+so the uncomputed second coefficient of the normalization
+$\E_r e^{zS(\phi)}$ has no leading effect. The first coefficient
+is $O(r^{-1})$ as noted above. Differentiation and polarization
+give \eqref{eq:sharpL} for fixed polynomials.
+
+To obtain the uniform rate, fix $B''<R_1<R_2$ below the radius
+of analyticity and take Taylor cutoffs in each variable at
+$D_0=\lceil K\log r\rceil$. The tail has norm
+$O((R_1/R_2)^{D_0})$ on the smaller disk or bidisk, so by
+\eqref{eq:sharpcont} and the Fourier formulas its contribution
+is $O(\nu)$ for large fixed $K$. Indeed a small complex strip
+in the angle maps inside that disk. For the polynomial parts we
+give bounds uniform in the cutoff degree. Removing the smooth
+truncation still costs $O(e^{-c r})$. For example a polynomial
+of degree $O(D_0)$ with bounded coefficients in the eigenvalue
+sums and products here has every fixed moment at most
+$\exp(O((\log r)^2))$, by bounding the largest absolute
+eigenvalue by the Euclidean matrix norm and using Gaussian
+moments. This loss is absorbed by \eqref{eq:count}.
+
+In the window of $4D_0+4$ indices on either side of $r$, the
+tridiagonal multiplication matrix and the matrix with both
+off-diagonals one have norms at most $2+O(D_0/r)$, and their
+difference has norm $O(D_0/r)$. On the inner window of $2D_0$
+indices, substitution of a truncated Taylor series $\phi$ or
+its square uses only the larger window. The resulting matrices
+differ by $O(D_0/r)$ in norm, by telescoping the powers and
+summing a geometric majorant with ratio
+$(2+O(D_0/r))/R_2<1$. Applying the orthogonality equations
+twice, the errors in \eqref{eq:sharptoe} are therefore
+$O((1+D_0)^3/r)$ even entrywise. Products of these errors
+with any fixed powers of $\log r$ are $o(\nu)$.
+The main coefficients on the right of \eqref{eq:sharptoe}
+decay exponentially in $h$, uniformly by the same complex
+strip in the angle. For $|k|\le2D_0+1$, the scaled error of
+\eqref{eq:airyshift} is $O(\nu(1+|k|)^2)$. This follows in
+the proof of Lemma~\ref{lem:turning} by bounding the quadratic
+remainder of $e^{k\nu t}$ by
+$C k^2\nu^2|t|^2$ on the vertical line and the relative change
+of the factorial prefactor by $O((1+|k|)^2/r)$.
+Since the main coefficients decay exponentially, summation
+preserves the $O(\nu)$ rate for the two derivatives.
+Polarization gives the same rate uniformly for
+$\phi(u)\psi(v)$ on bounded families. For a general analytic
+kernel expand it into $(u/R_2)^j(v/R_2)^k$ with absolutely
+summable coefficients, taking the coefficient bound on a
+circle strictly larger than $R_2$. The preceding one-variable
+estimates apply uniformly to these monomials, by first
+reducing $R_2$ slightly in those estimates. Summation gives
+the stated bound.
+\end{proof}
+
+The following identity accounts for the nonpolynomial remainder
+of the regular logarithm as well as its quartic term. Use
+$\mathfrak L_2$ also for its extension to two-variable kernels.
+For every analytic $G$ on the stated larger disk,
+\begin{align}
+ &\mathfrak L_2(G^{[1]})+
+          \mathfrak L_1\!\left(G^{[1]}(\cdot,2)
+                                 +G^{[1]}(\cdot,-2)\right)
+       =-\frac{1+2s}{6}
+           \left\langle(2u^2-1)(\mathcal L G)''(2u)\right\rangle .
+                                                     \label{eq:sharpid}
+\end{align}
+Here $s=\pm1$ as in the lemma. It suffices to check polynomials.
+Use their generating series
+\[
+       P(z,x)=\frac1{1-zx+z^2}
+           =\sum_{j\ge0}z^j U_j(x/2),
+\]
+where $U_j$ denotes the Chebyshev polynomial of the second kind.
+Its generating function satisfies $P^{[1]}(z;u,v)=zP(z,u)P(z,v)$, and
+\[
+ E(P)=\frac{z^2}{(1-z^2)^2},\qquad
+ A(P)=\frac{2z^2}{(1-z^2)^3},\qquad
+ O(P)=\frac{z(1+z^2)}{(1-z^2)^3}
+\]
+by the finite Fourier expansion of each $U_j$.
+Since $P(z,\pm2)=(1\mp z)^{-2}$, the left hand side is
+$-2(1+2s)z^3/(1-z^2)^4$. On the other hand
+$\int P(z,x)\,d\mu(x)=1$ by the sine expansion and the semicircle
+density, so $\mathcal L P=(x-2z)P$. At $x=2\cos\theta$ this is
+$\sum_{m\ge1}2z^{m-1}\cos(m\theta)$.
+For the second $x$ derivative of $2T_{2k}(x/2)$ the Fourier
+coefficient of index two in the convention of the lemma is
+$2k(k^2-1)$. Indeed the first derivative is $2kU_{2k-1}(x/2)$,
+and differentiating $P$ in $x$ gives $zP^2$, whence
+\[
+    \frac{d}{dx}U_{2k-1}(x/2)
+       =\sum_{j=0}^{k-1}(2k-1-2j)U_{2k-2-2j}(x/2).
+\]
+The odd degrees contribute zero by symmetry. Summing
+$2k(k^2-1)z^{2k-1}$ gives $12z^3/(1-z^2)^4$, as required
+for \eqref{eq:sharpid}.
+
+\subsection{The even fluctuation and the optimal index}
+
+Assume $\eta=O(\sqrt{(\log n)/n})$ and $\chi_r=\alpha+O(\nu)$.
+Write $S_j=S(u^j)$, and let $\mathcal H$ be the observable
+\[
+ \mathcal H=\iint H^{[1]}(u,v)\,d\Lambda_r(u)\,d\Lambda_r(v)
+      + S\big(H^{[1]}(\cdot,2)+H^{[1]}(\cdot,-2)\big).
+\]
+The quantity $Q_r$ of Section~\ref{sec:signed} has the following exponential
+expansion in all the Gaussian derivative norms on the right of
+\eqref{eq:sharpcont}:
+\begin{align}
+ e^{Q_r}
+  ={}&1+i(\eta-2d)S_1+
+       \left(-\tfrac32 d^2-\tfrac12(\eta-2d)^2\right)S_1^2
+       +(\eta d-4d^2)S_2+\mathcal H+O(\omega_n).
+                                                   \label{eq:sharpexp}
+\end{align}
+Indeed $\Lambda_r$ has zero total mass, so the separable terms of
+$K$ in \eqref{eq:sharp-f} disappear in the double integral.
+The single integral has kernel
+\[
+ b(u)=i\eta f(u)+K(u,\xi)+K(u,-\xi)+O(n^{-3})
+\]
+since the sine correction is $O(h^2)$. Its nonconstant polynomial
+part through the required order is
+$i(\eta-2d)u+(\eta d-4d^2)u^2$. Replacing $\xi$ by 2 in
+the terms containing $H$ costs $O(n^{-5/3}\log n)$.
+The resolvent estimates in Lemma~\ref{lem:sob} apply to these
+analytic remainders, also after every fixed Gaussian derivative.
+For example every factor from $Q_r$ or its derivatives costs
+$O(\sqrt{(\log n)/n})(1+\langle|H_r|^2\rangle_{\rm arc})$, with the
+second-order part of $Q_r$ bounded by
+$O(n^{-1}\log n)$ times that same majorant. The
+integral remainder of the exponential after order two has three
+small factors even after differentiation. Exponential integrability
+of the majorant gives an error $O(n^{-3/2}(\log n)^{3/2})$,
+which suffices in \eqref{eq:sharpexp}.
+
+Define the signed normalized integral
+\[
+ \mathfrak I_r=
+ \frac{\xi c_r c_{r+1}\mathcal I_r}
+      { C^r e^{r^2(\ell-K_0)+r b_0}
+                     \nu^2 |\mathcal A_r(\xi)\Ai'(\zeta)|^2}.
+\]
+The tail estimates of Section~\ref{sec:signed} give
+$\mathfrak I_r=\mathfrak T_r(e^{Q_r})+O(e^{-c r})$
+for some $c>0$, with cutoff margins fixed. Reflection of the
+Gaussian eigenvalues gives $\mathfrak T_r(S_1)=0$ exactly.
+Lemma~\ref{lem:sharplin} gives
+$\mathfrak T_r(S_1^2)=-2+O(\nu)$ and
+$\mathfrak T_r(S_2)=-2s+O(\nu)$. All these polynomial errors
+after multiplication by their coefficients are $O(\omega_n)$,
+since $\nu n^{-1}\log n=O(\omega_n)$. By \eqref{eq:sharpid},
+\eqref{eq:linearH} and \eqref{eq:cubic},
+\begin{align*}
+ \mathfrak T_r(\mathcal H)
+  &=-\frac{1+2s}{6}
+          \left\langle(2u^2-1)W_D''(2u)\right\rangle+O(\omega_n)\\
+  &=\frac{1+2s}{6}B_n+O(\omega_n).
+\end{align*}
+Here $W_D''(2u)=-\mathcal R_n''(2i\gamma u)/V_n$ and replacement of
+$2\gamma$ by $y_n$ costs $O(n^{-5/3}\log n)$.
+Here we use the uniform $O(\nu)$ error in
+Lemma~\ref{lem:sharplin} for $H=O(n^{-1}\log n)$ on the larger disk.
+
+Consequently, for $h_0,h_1$ as in Section~\ref{sec:average},
+\begin{align}
+ \mathfrak I_r={}&h_1(\chi_r)h_0(\chi_r)
+        +(\eta-(2+s)d)^2
+        +s\alpha(4d^2+B_n/3)+O(\omega_n).              \label{eq:sharpsign}
+\end{align}
+In fact the two polynomial contributions before completing the
+square are $3d^2+(\eta-2d)^2-2s(\eta d-4d^2)$.
+At the upper contact $\alpha=3/2$ the minimum is attained to the
+stated accuracy at $\eta=3d$, whereas at the lower contact
+$\alpha=1/2$ the optimum is $\eta=d$. At both contacts the
+model-dependent term outside the square equals
+$s\alpha(c_n^{-1}-1)+O(\omega_n)$ by \eqref{eq:sharp-c}.
+
+\subsection{The Hermite contact and its inversion}
+
+With $k=0,1$, $\alpha=k+1/2$, the next term in \eqref{eq:beta}
+is
+\begin{equation}\label{eq:sharpbeta}
+ \beta_k=\alpha-\frac{\zeta^2}{20}\nu
+          -\frac{\alpha\zeta}6\nu^2+
+     \left(\frac{11\zeta^3}{1400}+\frac9{560}
+                            -\frac{\alpha^2}4\right)\nu^3+O(\nu^4).
+\end{equation}
+To see this, continue the same integral expansion one further order,
+using the integrable Gaussian majorant times a fixed polynomial
+on the truncated line. Multiplication of the expansion by a scalar
+series with constant coefficient one permits $C_2=C_3=0$ without
+changing a zero. Write $A=\Ai(w)$ in this calculation.
+The coefficient $Y_4$ at order $\nu^4$ then satisfies
+\[
+  (D^2-w)Y_4=(\alpha^2/4-w^3/80)A+(w^4/80)A'.
+\]
+A decaying solution, unique up to a multiple of $A$, is
+$P A'+Q A$ with
+\[
+ P=-3w^3/560+\alpha^2/4-9/560,\qquad Q=w^5/800-P'/2 .
+\]
+Direct differentiation verifies this formula. At the zero of $A$
+the order-four displacement in $w$ is
+$-P(\zeta)+(\zeta^2/20)(\zeta/20)$ because $A''(\zeta)=0$ and
+$Y_2'(\zeta)=\zeta A'(\zeta)/20$.
+Division by $\nu$ gives \eqref{eq:sharpbeta}.
+
+Set
+\[
+       \widehat S_{n,k}=\widehat S_n+1-k,\qquad
+       \Lambda_*=\frac{3\zeta^3}{175}-\frac9{560}.
+\]
+Whenever $r-\widehat S_{n,k}=O(n^{-1}\log n)$, the tuned shift
+satisfies
+\begin{equation}\label{eq:sharpinv}
+ \chi_r-\beta_k
+    =\widehat S_{n,k}-r-\alpha(c_n^{-1}-1)+O(\omega_n).
+\end{equation}
+Indeed with $N_0=r_0$, $q=(r-N_0)/N_0$ the analytic real
+shape estimate improves to
+\begin{equation}\label{eq:shapec}
+        a_n(r/n)=2-c_n q+3q^2/4-5q^3/8
+                         +O(n^{-1}\log n\,q^2+q^4).
+\end{equation}
+This follows from \eqref{eq:shape} with error $O(n^{-1}\log n)$
+in every fixed derivative by \eqref{eq:cubic} and the
+purely imaginary first correction in \eqref{eq:f1}. In particular
+the difference between $a_n(r/n)$ and $2(1+q)^{-1/2}$ has this
+bound in fixed derivatives and vanishes at $q=0$, with its first
+derivative explicitly retained in \eqref{eq:shapec}.
+
+Here are details of the scalar inversion. Let $e=N_0^{-1/3}$
+and substitute
+\[
+    q=-\zeta e^2/c_n-\alpha e^3/c_n
+                    +(2\zeta^2/15)e^4+\lambda e^6 .
+\]
+Compare the right hand side of \eqref{eq:shapec} with
+$2+\zeta\nu^2+\nu^3\beta_k$, where
+$\nu=e(1+q)^{-1/3}$. All occurrences of $c_n$ except in
+the leading linear term may be replaced by one at cost
+$O(e^7\log n)$, since $c_n=1+O(e^3\log n)$.
+The difference through degree six in $e$ is
+\[
+       e^6\left(\frac{3\zeta^3}{175}-\frac9{560}-\lambda\right).
+\]
+For example, the $\alpha^2$ contributions on the two sides at
+degree six both equal $3\alpha^2/4$. Thus the contact in the real
+order variable, using the truncated Hermite expansion, is located at
+\[
+ N_0-\zeta N_0^{1/3}/c_n-\alpha/c_n
+       +2\zeta^2/(15N_0^{1/3})+\Lambda_*/N_0+O(\omega_n)
+       =\widehat S_{n,k}-\alpha(c_n^{-1}-1)+O(\omega_n)
+\]
+by \eqref{eq:mass}. The derivative of $r$ times the difference
+of the two shapes is $-1+O(n^{-2/3}+n^{-1}\log n)$ in this range.
+Multiplying its error by $O(n^{-1}\log n)$ still costs $O(\omega_n)$.
+The remainder of \eqref{eq:sharpbeta} is $O(\omega_n)$ in shift
+units, proving \eqref{eq:sharpinv}.
+
+\subsection{The sign at the best integer and at every possible failure}
+
+Combining \eqref{eq:beta-h}, \eqref{eq:sharpsign} and
+\eqref{eq:sharpinv} gives the local profile
+\begin{equation}\label{eq:profile}
+ \boxed{\displaystyle
+ \mathfrak I_r=s(\widehat S_{n,k}-r)
+               +(\eta-(2+s)d)^2+O(\omega_n)}
+\end{equation}
+uniformly for $r-\widehat S_{n,k}=O(n^{-1}\log n)$ and
+$\eta=O(\sqrt{(\log n)/n})$. Indeed, in the product of the
+two normalized Hermite polynomials the other factor tends to
+$s$ with error $O(\nu)$, whose product with $O(n^{-1}\log n)$
+is $O(\omega_n)$. The terms involving $c_n^{-1}-1$ cancel
+for both values of $k$.
+
+\begin{proof}[Proof of Theorem~\ref{th:sharpint}]
+Put $\tau_n=n^{-1}\log n$. By Theorem~\ref{th:power} the
+strict lower bound, upper bound and direct negative interval
+hold at $S_n$ with margins $C_0\tau_n$, for some fixed $C_0$.
+Indeed a failure with unbounded ratio of the corresponding
+distance to $\tau_n$ would contradict that theorem on a
+subsequence, taking $\delta$ tending to zero more slowly than
+$\tau_n$ and smaller than the distance. Since
+$\widehat S_n-S_n=O(n^{-1})$, we only need the windows
+$|r-\widehat S_{n,k}|\le 2C_0\tau_n$.
+
+We first show that every nonpositive consecutive minor near
+the first contact $k=1$ falls in the range of \eqref{eq:profile}.
+As in the proof of Theorem~\ref{th:power}, choose the auxiliary
+tilt $t'$ with $J_n(t')=j$, using $\eta=0$ there.
+Every case with unbounded
+$|b'|=|r(\xi_n(t',\rho)-2-\zeta r^{-2/3})|$ gives strict
+positivity on a subsequence. Thus $b'$ is bounded. Write
+$y'=\Im b'$. We have
+$|\Re b'-\chi_r|\le C n^{-1/2}|y'|$, and
+$\chi_r-\beta_1=O(\tau_n)$ by \eqref{eq:sharpinv}. The
+calculation with \eqref{eq:parity} in that proof now gives
+\[
+    0\ge c(y')^2-C\tau_n-Cn^{-1/2}|y'|.
+\]
+Thus $|y'|=O(\sqrt{\tau_n})$ and
+$|t'-t|=O(n^{-1}|y'|)$, where $t=t_n(\rho)$ remains the
+tuned tilt. Changing back to $t$ preserves the sign and yields
+\[
+  \eta=-\gamma n\big(g_n'(t')-g_n'(t)\big)=O(\sqrt{\tau_n}).
+\]
+All these estimates are uniform over putative nonpositive
+indices by the subsequence argument. Formula \eqref{eq:profile}
+with $s=1$ excludes such indices for
+$r\le\widehat S_n-C_*\omega_n$ once $C_*$ exceeds its uniform
+error constant. The finite-band criterion of [M, Section 13]
+gives the same strict positivity for all admissible minors in
+the stated range.
+
+For a direct negative minor choose the integer index nearest
+to
+\[
+        J_n(t)-\frac{(2+s)d}{2h}
+\]
+in either contact window, using the corresponding $s$.
+The shift from $J_n(t)$ is $O(n)$ and the index remains
+interior by Section~\ref{sec:tune}. Thus
+$\eta=(2+s)d+O(n^{-3/2})$. Formula \eqref{eq:profile}
+gives the asserted sign after enlarging $C_*$ if necessary.
+In the middle use $j_{n,r}$, as in Theorem~\ref{th:power}.
+
+Finally take $r=\lceil\widehat S_n+C_*\omega_n\rceil$. If this
+order is beyond the direct negative interval then
+$r=\widehat S_n+1+O(\omega_n)$ and the tuned shift at
+$v=0$ tends to $1/2$. The independent binomial modification
+in the proof of Theorem~\ref{th:airy}, with $v=O(1/r)$, moves
+the tuned shift continuously to 1. The leading product in
+\eqref{eq:bprod} is then $-1/4$, giving a negative consecutive
+minor of the modified sequence. Preservation of $\PF_r$
+would contradict this sign. Monotonicity in the order proves
+the full upper bound.
+\end{proof}
+
+
+\section{The order as a function of the degree}\label{sec:degree}
+
+\begin{proof}[Proof of Theorem~\ref{th:integer}]
+Write $x=x_*,y=y_*$ and $x_j=\Re u_j$, $y_j=\Im u_j$ for
+$j=1,2,3$ in \eqref{eq:fisher}. Here and in the formula below
+these three subscripted pairs denote the displacement coefficients.
+With the same arcsine average as in \eqref{eq:moments}, put
+\begin{align}
+ \mathcal A_{x,y}(f)
+   &=-\frac{iy}2\langle u f'(x+iyu)\rangle
+      =\frac{y^2}2\langle(1-u^2)f''(x+iyu)\rangle ,\label{eq:func}\\
+ D&=\frac V4(y_1^2+2yy_2)+
+       \frac{V_1}4(x_1y^2+2xyy_1)
+               +\mathcal A_{x,y}(\log\widehat{\cG})-\frac32 .
+                                                       \label{eq:D}
+\end{align}
+The second expression for the functional is by integration by
+parts. It is real for functions with the reflection symmetry
+of a real Taylor series. In particular $D$ is independent of
+the affine choice of normalization in \eqref{eq:product}.
+
+By \eqref{eq:analytic} we obtain $H_n$ by applying
+$\mathcal A_{x_n,y_n}$ to the logarithm of $D_n$ after
+dividing out the two simple zeros. On the monomials
+$Z^2,Z^3,Z^4$ the functional at $x,y$ has values
+\[
+          y^2/2,\qquad 3xy^2/2,\qquad 3x^2y^2-3y^4/4 .
+\]
+Thus \eqref{eq:product}, Proposition~\ref{prop:rate} and
+\eqref{eq:fisher} give
+\begin{align*}
+ H_n&=\frac{nV}4 y_n^2+\frac{\sqrt n\,V_1}4 x_ny_n^2
+            +C\log n+\mathcal A_{x,y}(\log\widehat{\cG})
+            +O(n^{-1/2}\log n)\\
+    &=A n+B\sqrt n+C\log n+D+3/2+O(n^{-1/2}\log n).
+\end{align*}
+Here $y_1=3xy/10$. The error from changing $x_n,y_n$ to
+$x,y$ in the logarithmic coefficient is included explicitly
+in the stated error. The analytic terms converge with their
+derivatives even at the two endpoints, by division before
+taking logarithms. Similarly
+\[
+ Q_n^*=V+n^{-1/2} V_1(x+iy/2)+O(n^{-1}\log n),
+\]
+since $\langle u^2\rangle=1/2$. Consequently
+\[
+ \left(\frac{ny_n^2}4\right)^{1/3}\Re((Q_n^*)^{1/3})
+   =(A n)^{1/3}
+       \left(1+\frac{B}{3A\sqrt n}+O(n^{-1}\log n)\right).
+\]
+Inserting these formulas in \eqref{eq:S} proves
+\begin{equation}\label{eq:Sn}
+            S_n=s(n)+O(n^{-1/2}\log n).
+\end{equation}
+Together with Theorem~\ref{th:sharpint} this gives both
+displayed floor formulas of Theorem~\ref{th:integer}.
+The enclosures are justified in Section~\ref{sec:numbers}.
+
+\paragraph{Expansion through $n^{-5/6}$.}
+To give the additional terms, write $\eta=n^{-1/2}$,
+$c=\sqrt3/(4096\pi)$ and
+\[
+ f=\log\widehat{\cG},\qquad
+ \mathcal J(H)=\frac{y^2}{2}
+                  \langle(1-u^2)H(x+iyu)\rangle .
+\]
+Define
+\begin{align*}
+ E_0={}&\frac V2(yy_3+y_1y_2)
+    +\frac{V_1}4 (x_2y^2+2x_1yy_1+x(y_1^2+2yy_2))\\
+    &+\mathcal J(P_{\rm reg})-\frac{3y^2}{40}
+                              \langle f'(x+iyu)\rangle,\\
+ M_1={}&B+iV_1y^3/8,\\
+ M_{2,\log}={}&\frac{cy^2}4
+                (32+12x^2-6y^2+12ixy),\\
+ M_2={}&\frac V4(y_1^2+2yy_2)
+    +\frac{V_1}4(x_1y^2+2xyy_1+3iy^2y_1/2)
+        +\frac{y^2}{4}\left\langle(1+u)f''(x+iyu)\right\rangle .
+\end{align*}
+With $E$ from \eqref{eq:round-coefficient}, we obtain
+\begin{align}
+ R_n&=\left\lfloor s_2(n)+O(n^{-1}\log n)\right\rfloor,\notag\\
+ s_2(n)&=s(n)+n^{-1/2}(E\log n+E_0)
+             -\frac{2\zeta^2 B}{45 A^{4/3}}\,n^{-5/6}\notag\\
+      &\hspace{12mm}
+        -\zeta n^{-2/3}\Re\left(
+         \frac{M_{2,\log}\log n+M_2}{3 A^{2/3}}
+                             -\frac{M_1^2}{9 A^{5/3}}\right).
+ \label{eq:expanded}
+\end{align}
+
+Indeed the coefficient of $\eta\log n$ in $H_n$ is
+\[
+ (x_1\partial_x+y_1\partial_y)C+\mathcal J(\mathcal R),\qquad
+ C=cy^2(3x^2-3y^2/4+8).
+\]
+Here $x_1=3(x^2-y^2)/20-8/5$, $y_1=3xy/10$ and
+$\mathcal R(Z)=c(48Z/5-12Z^3)$. Using the second and fourth
+arcsine moments $1/2$ and $3/8$ gives \eqref{eq:round-coefficient}.
+
+One simplification in the regular term is useful. Write
+$v(Z)=3Z^2/20-8/5$ and $\delta=x_1\partial_x+y_1\partial_y$.
+Then
+\[
+ \delta\mathcal A_{x,y}(f)-\mathcal A_{x,y}(vf')
+                 =-\frac{3y^2}{40}\langle f'(x+iyu)\rangle .
+\]
+Indeed $x_1+iy_1u-v(x+iyu)=-3y^2(1-u^2)/20$.
+Differentiating the first representation of \eqref{eq:func} and
+integrating by parts gives the identity, using
+$\langle u(1-u^2)g'(u)\rangle=\langle(2u^2-1)g(u)\rangle$.
+Also $\mathcal A_{x,y}(g)=\mathcal J(g'')$. Thus
+Proposition~\ref{prop:rate} gives the constant $E_0$ in the
+expansion of $H_n$ at order $\eta$ after the $E\eta\log n$ term.
+The change of normalization of $f$ by an affine polynomial cancels
+against that of $P_{\rm reg}$ in $E_0$.
+
+Finally
+\[
+ \frac{y_n^2}4 Q_n^*
+   =A+\eta M_1+\eta^2(M_{2,\log}\log n+M_2)
+                      +O(\eta^3\log n),
+\]
+by substitution in \eqref{eq:moments} and the first two arcsine
+moments. Expanding the cube roots in \eqref{eq:S} gives the claimed
+formula. The Hermite term of order $1/H_n$ fits inside this error.
+
+\end{proof}
+
+
+
+\begin{proof}[Proof of Corollary~\ref{cor:steps}]
+Write $R_n=\lfloor s(n)+e_n\rfloor$, where
+$|e_n|=O(n^{-1/2}\log n)$. Since $1/9<A<1/8$, the differences
+over one, eight and nine steps of $s(n)+e_n$ are eventually
+in $(0,1),(0,1)$ and $(1,2)$ respectively.
+Thus the sequence increases in steps of zero or one, takes at
+least eight steps between successive increases and cannot have
+a run of ten equal values. The limiting proportions of the two
+run lengths follow by taking their mean, which tends to $1/A$.
+
+We estimate exponential sums for $\{s(n)\}$, where braces denote
+fractional part. For an integer $h\ge1$ on $M<n\le2M$,
+\[
+ \left|\sum_{M<n\le2M}e^{2\pi i h s(n)}\right|
+       \le C\big(h^{1/2}M^{1/4}+h^{-1/2}M^{3/4}\big).
+\]
+Indeed $|h s''(x)|\asymp hM^{-3/2}=:\delta$ with constant
+sign, since $B>0$. The trivial bound suffices for
+$\delta\ge1/16$. Otherwise the successive increments of $h s$
+are monotone with spacings comparable to $\delta$. Discard
+those within $\sqrt\delta$ of an integer. This costs
+$O((1+M\delta)/\sqrt\delta)$ terms. The rest form
+$O(1+M\delta)$ intervals on each of which the sum is
+$O(\delta^{-1/2})$. To see this, telescope consecutive
+exponentials after division by
+$e^{2\pi i h(s(n+1)-s(n))}-1$. The reciprocal has supremum
+and total variation $O(\delta^{-1/2})$ on such an interval by
+monotonicity of the cotangent, proving the bound.
+
+In particular $\{s(n)\}$ is uniformly distributed by
+trigonometric polynomial approximation. For fixed $j$,
+$s(n+j)-s(n)=jA+o(1)$, so omitting arbitrarily small
+neighborhoods of the finitely many discontinuities gives
+the joint law.
+
+\paragraph{Counting the exceptions.}
+By \eqref{eq:expanded},
+\begin{equation}\label{eq:round-strip}
+ R_n=\left\lfloor s(n)+w(n)+O(n^{-1/2})\right\rfloor,
+             \qquad w(t)=Et^{-1/2}\log t.
+\end{equation}
+In particular the eventual correction is one-sided since $E>0$.
+Work on a dyadic interval $M<n\le 2M$, also allowing any
+subinterval. Use the preceding exponential sum estimate for both $s$ and $s+w$, uniformly on subintervals since
+both second derivatives have the same asymptotic. Write
+$\delta=M^{-1/2}$, $W=M^{-1/2}\log M$. First count
+$\{s(n)\}$ in the moving interval $[1-w(n),1)$, with braces
+denoting fractional part. Enlarge or shrink by $\delta$ at each
+endpoint and convolve with a smooth probability density supported on
+$[-\delta,\delta]$, scaled from a fixed smooth bump. This sandwiches either convention at the endpoints and
+changes the main term $\sum w(n)$ by $O(\sqrt M)$. For a positive frequency $h$
+the Fourier terms evaluated at $s(n)$ have the form
+\[
+ \frac{\exp(2\pi i h(s(n)+w(n)\pm\delta))
+                  -\exp(2\pi i h(s(n)\mp\delta))}{2\pi i h}
+\]
+times a multiplier of size $O((1+h\delta)^{-3})$, by integrating
+the smooth kernel by parts. The two signs refer to enlargement
+and shrinkage, respectively. Negative frequencies are conjugate.
+For $h\le1/W$ first factor out $\exp(2\pi i h s(n))$.
+The remaining quotient has supremum and total variation
+$O(W)$ since $w$ is decreasing. For $h>1/W$ use the two
+phase sums separately. Partial summation thus bounds the error
+over the nonzero frequencies by
+\begin{equation}\label{eq:round-sum}
+ \ll\sum_{h\ge1}\min(W,h^{-1})(1+h\delta)^{-3}
+          \big(h^{1/2}M^{1/4}+h^{-1/2}M^{3/4}\big)
+      \ll\sqrt{M\log M}.
+\end{equation}
+Replacing the interval by a fixed interval of width $O(\delta)$
+gives $O(\sqrt M)$ including its main term, for either phase.
+This handles the uncertainty in \eqref{eq:round-strip}, since it
+only matters when $s(n)+w(n)$ is within $O(\delta)$ of an
+integer. It proves the asserted bound for the improved proxy
+as well. Summing dyadic intervals and integrating the decreasing
+function $w$ gives the stated main term.
+
+For the little-oh improvement, put $T=1/W$. Outside
+$\epsilon T\le h\le T/\epsilon$, the bound in
+\eqref{eq:round-sum} is
+$O(\sqrt M+\sqrt{\epsilon M\log M})$, with an absolute constant
+for $0<\epsilon<1$. In this middle range, consecutive increments
+of each phase multiplied by $h$ lie in
+\[
+ hA+[c_\epsilon/\log M,C_\epsilon/\log M]
+\]
+for fixed $0<c_\epsilon<C_\epsilon$, because $B>0$.
+Except for $o_\epsilon(T)$ integers $h$ they stay at distance at
+least $c_\epsilon/(2\log M)$ from the integers. Indeed only
+$\{hA\}$ in an interval of length $O_\epsilon(1/\log M)$
+approaching 1 strictly from below can be exceptional.
+If $A$ is rational there are none for large $M$. If it is
+irrational, in every block of any fixed length $J$ there is
+eventually at most one, by the positive minimum spacing of the
+first $J$ multiples on the circle. Then let $J\to\infty$.
+For these exceptional $h$ use the displayed exponential sum
+bound in \eqref{eq:round-sum}, giving $o_\epsilon(\sqrt{M\log M})$
+after summation. All remaining sums cost $O_\epsilon(\log M)$
+each by the same monotone increment argument as before, hence
+$O_\epsilon(\log M)$ in total with the Fourier weights.
+Letting $\epsilon\downarrow0$ proves the improvement, which is
+preserved by dyadic summation.
+\end{proof}
+
+
+\section{The negative consecutive minors}\label{sec:negative}
+
+We prove Theorem~\ref{th:block}. We will need the signs as the
+index varies over an interval of order $n^{3/2}$. The argument
+excludes any other nonpositive indices and also controls possible
+zeros near the two ends of the interval.
+
+\subsection{A bound inside the oscillatory range}
+
+Suppose $\xi$ tends to $\xi_0$ with $\Re\xi_0>0$,
+$|\xi_0|\le2$ and $\xi_0\ne2$. Assume $r|\Im\xi|\to\infty$.
+For $j\ge1$ let $w_j+w_j^{-1}=\xi\sqrt{r/j}$ with $|w_j|>1$.
+Then
+\begin{equation}\label{eq:interiorout}
+ \frac{p_{r+1}(\xi)}{p_r(\xi)}=w_r+o(1),\quad
+ \Re w_r\ge c>0,\qquad
+ |p_j(\xi)|\le C(1+|r-j|)|p_r(\xi)|\quad(0\le j\le r+1).
+\end{equation}
+
+Indeed take $j/r$ in a small fixed interval around one.
+As in Lemma~\ref{lem:out}, use the circle
+$w_j^{-1}e^{i\theta}$ for the coefficient integral with scale $j$.
+The exact real drop is
+\[
+     j(1-\cos\theta)(1-\Re(w_j^{-2}e^{i\theta})).
+\]
+At zero it is at least $cj\theta^2$ locally since
+$\xi_0$ is separated from both real turning points.
+When $\xi_0$ is nonreal, the second factor
+is uniformly bounded below by a positive constant.
+For a real limit in $(0,2)$ the only other possible maximum is
+near $\theta_j=2\arg w_j$ modulo $2\pi$, a fixed distance from
+zero. There the drop is at least
+$cj(|\Im\xi|+|\theta-\theta_j|^2)$ using circular distance.
+Indeed $\Im(w_j+w_j^{-1})=(|w_j|-|w_j|^{-1})\sin(\arg w_j)$.
+The integral there is negligible relative to the Gaussian at
+zero, even when $r|\Im\xi|$ diverges arbitrarily slowly.
+The same local expansion as in Lemma~\ref{lem:out} gives
+\[
+  p_j(\xi)=(2\pi j)^{-1/4}(1-w_j^{-2})^{-1/2}
+                 e^{j\Phi(w_j)}(1+o(1)),
+ \qquad \Phi(w)=\log w+(1+w^{-2})/2.
+\]
+Since $(j\Phi(w_j))'=\log w_j$, this proves the ratio and
+bounds these nearby degrees. For earlier $j>0$, the circle and
+the nonnegative drop alone give
+$|p_j(\xi)|\le Cj^{1/4}e^{\Re(j\Phi(w_j))}$.
+The real exponent is increasing from zero even through the
+transition of these earlier degrees, since $\Im\xi\ne0$.
+The loss $O(r^{1/2})$ is absorbed by $1+|r-j|$ there. This
+also covers $p_0=1$, proving \eqref{eq:interiorout}.
+
+\subsection{The scale of the index}
+
+Consider first any hypothetical nonpositive minor of the orders
+in the theorem. Pass to a subsequence with $r/n\to\rho>0$.
+By Lemma~\ref{lem:localize}, $t'$ in \eqref{eq:true} stays
+bounded. Use $J_n(t)=j$, so $\eta=0$, and the scale
+$\gamma=\sqrt{(r/n)/V}$ of Section~\ref{sec:tune}.
+The limiting $|\lambda|$ is at most two. Thus the analytic
+construction applies with $\xi=(y_*+it)/\gamma+o(1)$.
+In part 2, if $r|\Im\xi|\to\infty$ on a subsequence then
+\eqref{eq:interiorout} and Lemma~\ref{lem:signed} give strict
+positivity. The excluded limit $\xi_0=2$ is impossible since
+the limiting real part is strictly less than two.
+
+In part 1 we have $r-r_c=O(1)$ and
+$a_n(r/n)=2+\zeta r^{-2/3}+O(1/r)$.
+If $r|\Im\xi|\to\infty$, the first cases of the proof of the
+lower bound in Theorem~\ref{th:airy} still give strict
+positivity. Indeed \eqref{eq:cross} implies
+$\Re\xi\ge2-o(|\xi-2|)$ when $|z|=r^{2/3}|\xi-2|\to\infty$,
+and $\Re z\to\zeta$ for bounded $z=r^{2/3}(\xi-2)$. A bounded
+limit different from $\zeta$ is then a nonzero point of the
+Airy function, and a limit equal to $\zeta$ entails
+$|b|\to\infty$.
+
+We conclude that $r|\Im\xi|=O(1)$ in both cases. The derivative
+bound in Section~\ref{sec:tune} gives $t-t_n(\rho_n)=O(1/r)$
+with $\rho_n=r/n$ and hence $j-J_{n,r}=O(n^{3/2})$.
+For the rest of the proof use $\rho=r/n$ without taking a
+limit and set
+\[
+       d=\frac{\gamma(j-J_{n,r})}{n^{3/2}},\qquad
+       x=a_n(\rho).
+\]
+On every bounded complex $d$ disk solve
+$J_n(t)=J_{n,r}+n^{3/2}d/\gamma$ near the tuned tilt.
+The analytic inverse exists by $g_n''=V+o(1)$ and uniform
+derivative bounds there. As functions of $d$ we have
+\begin{equation}\label{eq:xiwidth}
+ t-t_n(\rho)=d/(\gamma nV)+o(1/n),\qquad
+ \xi=x+id/r+o(1/r),\qquad
+ \xi^\dagger=x-id/r+o(1/r).
+\end{equation}
+Here $\xi^\dagger(d)=\overline{\xi(\bar d)}$, and we used
+$\gamma^2=\rho/V$ and $\partial_t\xi=i/\gamma+o(1)$.
+All indices given by real $d$ in a bounded interval lie in
+the interior of the support for large $n$.
+
+
+\subsection{Two local sign tests}
+
+Use the analytic expectation described after \eqref{eq:expected}
+with insertions $\xi,-\xi^\dagger$ and $\eta=0$. Denote this
+expectation multiplied by $c_r c_{r+1}$ by $\mathcal J(d)$.
+It is real for real $d$, by reflection under $Y\mapsto-Y$.
+We compute it with errors uniform on every fixed complex $d$
+disk. The normalized real integral at integer indices differs
+only by an exponentially small error on the indicated scales,
+as proved in the tail estimate of Section~\ref{sec:signed}.
+
+For part 1, \eqref{eq:btune} and $S_n-r_c=o(1)$ give
+\[
+     r(\xi-2-\zeta r^{-2/3})=3/2-\lambda+i d+o(1),
+                   \qquad \lambda=r-S_n .
+\]
+The reflected point uses $-id$ instead. By \eqref{eq:all},
+\eqref{eq:airyshift} and the analytic version of
+\eqref{eq:expected} we have
+\begin{equation}\label{eq:testedge}
+  \frac{(\xi+\xi^\dagger)\mathcal J(d)}
+       {2\nu^2\mathcal A_r(\xi)\mathcal A_r(\xi^\dagger)
+                   \Ai'(\zeta)^2}
+              =d^2+\lambda(\lambda-1)+o(1).
+\end{equation}
+Here $|\mathcal A_r(\xi)|,|\mathcal A_r(\xi^\dagger)|$ are
+comparable to $\mathcal A_r(x)$ by \eqref{eq:xiwidth}.
+One may take $\mathcal B_r=\nu\mathcal A_r(x)$ in \eqref{eq:pol}.
+
+For part 2, $x$ stays in a compact subinterval of $(0,2)$.
+Take $\mathcal B_r=r^{-1/4}e^{rx^2/4}$. In
+\eqref{eq:Hcoeff} take $|w|=\sqrt{j/r}$ for $j>0$. With
+argument $x$ the real part of the exponent is
+\[
+              r x^2/4+j/2-r(\Re w-x/2)^2 .
+\]
+The complex shift of the argument to $\xi$ or $\xi^\dagger$
+adds only $O(1)$ in the exponent. Stirling gives the bound
+$C r^{1/4}e^{rx^2/4}$, also valid for $p_0$. For $j/r$
+near one the two maxima are nondegenerate and Gaussian
+integration gains $r^{-1/2}$. Hence \eqref{eq:pol} holds
+for both points, with $L=1/2$.
+
+Put
+\begin{align}
+  \theta&=\arccos(x/2),\quad w=e^{i\theta},\quad
+    \varphi(x)=\theta-\sin(2\theta)/2,\notag\\
+  A(w)&=(2\pi)^{-1/4}(1-w^{-2})^{-1/2},\qquad
+        \Psi_n(r)=r\varphi(x)+\arg A(w).                  \label{eq:phase}
+\end{align}
+The square root has positive real part.
+On the unit circle for $j=r+k$, $k=0,1$, the saddles
+of $xz-z^2/2-\log z$ are $w^{-1},w$, with angular
+second derivatives $-(1-w^{-2})$ and its conjugate.
+At $w^{-1}$ the phase equals $x^2/4+1/2+i\varphi(x)$.
+The displacement in \eqref{eq:xiwidth} contributes
+$i d w^{-1}=i dx/2+d\sin\theta$ in the exponent to leading
+order. At $w$ the sign of $d\sin\theta$ reverses.
+
+Taylor expansion and Gaussian integration, with a fixed drop
+in the real part off the two arcs, now give
+\[
+ \frac{p_{r+k}(\xi)}{2|A(w)|\mathcal B_r}
+       = e^{i dx/2}\cos(\Psi_n(r)+k\theta-i d\sin\theta)+o(1).
+\]
+The reflected point uses $-d$. Thus the analytic expectation
+satisfies
+\begin{align}
+ \frac{(\xi+\xi^\dagger)\mathcal J(d)}
+          {8|A(w)|^2\mathcal B_r^2}
+ &=\cos\Psi_n(r)\cos(\Psi_n(r)+\theta)
+          +\cos\theta\,\sinh^2(d\sin\theta)+o(1).
+                                                         \label{eq:testbulk}
+\end{align}
+Both normalizations in \eqref{eq:testedge} and
+\eqref{eq:testbulk} are strictly positive on the real axis.
+
+
+\subsection{One interval, including the rounding cases}
+
+For each fixed large $D_0$, the second derivatives of both
+right sides, excluding the errors, are bounded below by a
+positive constant on the real interval $[-D_0,D_0]$. For \eqref{eq:testbulk}
+use that $\theta$ stays away from both zero and $\pi/2$.
+Cauchy's estimate on a larger disk gives the same conclusion
+for the actual normalized expectations. Choose $D_0$ to contain
+all possible nonpositive indices with a fixed margin, and so
+large that both model functions are positive at the two ends
+uniformly in the parameters. The real integer grid in $d$ has
+mesh $\gamma n^{-3/2}$. The second differences are bounded
+below by a constant times $n^{-3}$. The exponentially small
+tail errors in the normalized integrals cannot change this.
+Consequently their sequence on the grid is strictly convex.
+This proves the two block assertions and the bound of two
+on the number of zero minors.
+
+For the widths, a uniformly convex even model with minimum at
+zero has sublevel lengths at levels $\pm\epsilon$ differing by
+$O(\sqrt\epsilon)$ near level zero, uniformly here. Indeed the
+derivative is bounded below by a positive constant times $d$
+for $d\ge0$. Sandwiching the negative grid by these sublevels,
+first taking $n$ large and then $\epsilon$ small, proves the
+width and endpoint statements by solving for the nonnegative
+root of the two model expressions. In the first case
+$\gamma\to y_*/2$. In the second, $\theta-\theta_0=o(1)$
+uniformly, so we can replace $\theta$ by $\theta_0$ outside
+the phase.
+
+
+\subsection{Distribution of the widths}
+
+By \eqref{eq:Sn}, uniform distribution in the proof of
+Corollary~\ref{cor:steps} and the integer formula, the
+displacement $R_n+1-S_n$ has the uniform limiting law on
+$[0,1]$. This gives the claimed distribution at the first
+failing order.
+
+Let $\theta_0(\rho)=\arccos\sqrt{\rho_*/\rho}$. As functions of
+the continuous variable $r$ on $r/n\in I$, \eqref{eq:an} gives
+\[
+   \Psi_n'(r)=\theta_0(r/n)+o(1),\qquad
+   \Psi_n''(r)=O(1/n).
+\]
+In fact $\varphi'(x)=-\sqrt{1-x^2/4}$ and
+$\rho a'(\rho)=-a(\rho)/2$, giving
+$(\rho\varphi(a(\rho)))'=\theta_0(\rho)$.
+The pairs $(r/n,\Psi_n(r)\bmod\pi)$ with unit mass $1/n$
+converge to $d\rho\,d\psi/\pi$ on $I\times[0,\pi)$.
+To see this, fix a nonzero integer $m$ and delete arbitrarily
+short neighborhoods of the finitely many solutions
+$m\theta_0(\rho)\in\pi\mathbb Z$. On each remaining interval
+the ratios $e^{2im(\Psi_n(r+1)-\Psi_n(r))}$ are separated
+from one and have bounded total variation. Telescoping the
+differences of successive $e^{2im\Psi_n(r)}$ divided by the
+ratio minus one bounds every partial sum there by $O(1)$.
+Restore the deleted intervals, let their lengths tend to zero,
+and use trigonometric polynomial approximation.
+
+The zero set of $\cos\psi\cos(\psi+\theta_0(\rho))$ has measure
+zero for the limiting measure. The negative set at each $\rho$
+has length $\theta_0(\rho)$ modulo $\pi$. 
+Outside any fixed small neighborhood of that zero set, a
+negative value produces a negative minor at the nearest
+integer $j_{n,r}$ by \eqref{eq:testbulk}. A positive value
+gives no nonpositive index at all, by the same estimate and
+localization. Shrinking the neighborhood proves
+\eqref{eq:freq} and completes the proof of Theorem~\ref{th:block}.
+
+In particular the total number of negative consecutive minors
+over these orders is asymptotic to a positive constant times
+$n^{5/2}$. The constant is the integral of the width formula
+in part 2 with respect to $\dd\rho\,\dd\psi/\pi$ on
+$I\times[0,\pi)$. This follows from uniformity and continuity
+of the positive-part expression.
+
+
+\section{Enclosures of the leading coefficients}\label{sec:numbers}
+
+We give the details behind \texttt{constants.py}. Put
+\[
+  H(v)=\frac{2\sqrt v\coth(2\sqrt v)-1}{v}-1
+      =8\sum_{j\ge1}\frac1{\pi^2 j^2+4v}-1
+\]
+and let $R$ be its positive root. The partial fractions give
+strict decrease. One has $1<R<2$ by evaluation at the two
+endpoints. Write $b(a)=a\sqrt{H(a^2)}$. Then
+\begin{align}
+ V&=\frac1{32}-\frac1{2\pi}\int_0^{\sqrt R}a^2 b(a)\,\dd a,\label{eq:V}\\
+ V_1&=-\frac1{64}+\frac1{4\pi}
+           \int_0^{\sqrt R}\frac{a^4}{b(a)\sinh^2(2a)}\,\dd a .
+                                                               \label{eq:V1}
+\end{align}
+
+For clarity we verify the connection between the constants in
+[G] and these integrals, which also follow from the macroscopic
+profile of \cite{Curv}. In the notation of [G, Sections 3 and 6],
+$A=a+ib$ satisfies $A_t=-iAA_u/2$, where $u$ is the angle and
+$t$ the time. With $v$ the phase coordinate,
+$v_u=a/(2\pi)$ and $X_t=-b/2$. Therefore
+\[
+ 4\int_0^{1/2} X_t^2\,\dd v=\frac1{2\pi}\int_0^\pi a b^2\,\dd u.
+\]
+The first two derivatives in $t$ on the left at $4$ from the
+right are $4I_1,4I_2$ of [G]. Differentiation under the integral
+is valid by the scaled inverse bounds there, with majorant
+$C v^{-1/2}$ for the second derivative.
+For $t>4$ differentiation on the right, using
+$2a_t=(ab)_u$, $2b_t=b b_u-a a_u$ and
+$b=0$ at both endpoints, gives
+\[
+        -\frac1{2\pi}\int_{a_-}^{a_+}
+                        a^2\sqrt{2a\coth(ta/2)-a^2-1}\,\dd a .
+\]
+Indeed integration by parts leaves $-a^2 b a_u$ under the
+angle integral. The relation for $b$ and increase of $a$
+between its endpoint values $a_-,a_+$ follow from the real
+parametrization of the saddle in [G, Section 3.1].
+Differentiate once more, using vanishing at both moving
+endpoints. The resulting inverse square-root factors are
+integrable uniformly near $t=4$. In the variable $v=a^2$
+the radicand is analytic near the interval and at $t=4$
+its zeros $0,R$ are simple in $v$. For $t$ nearby, division
+by $(v-a_-^2)(a_+^2-v)$ leaves a smooth positive function
+bounded away from zero. The remaining numerator after
+$\dd a=\dd v/(2\sqrt v)$ is bounded. An affine change of the
+$v$ interval then permits the limit by dominated convergence.
+Adding the elementary contributions $1/32,-1/64$ of [G]
+proves \eqref{eq:V} and \eqref{eq:V1}.
+
+For evaluation use $v=R(1-x^2)$, $0\le x\le1$ and
+\[
+ g(v)=\frac{H(v)}{R-v}
+   =32\sum_{j\ge1}\frac1{(\pi^2j^2+4v)(\pi^2j^2+4R)} .
+\]
+The two integrals in \eqref{eq:V} and \eqref{eq:V1} become
+\[
+ R^{5/2}\int_0^1x^2(1-x^2)\sqrt{g(v)}\,\dd x,\qquad
+ \sqrt R\int_0^1\frac{v}{\sinh^2(2\sqrt v)\sqrt{g(v)}}\,\dd x.
+\]
+Let $f(x)$ stand for either integrand without its outside factor.
+Then $f(\cos\theta)$ is even and $\pi$-periodic. It is analytic
+on $|\Im\theta|\le1/2$ with modulus less than $1000$.
+Indeed $|v|<3,\Re v>-0.55$, so
+$|g|<1$ by summation and $\Re g>0.02$ by the first summand
+alone. Also
+\[
+ \left|\frac{v}{\sinh^2(2\sqrt v)}\right|
+ \le \frac14\prod_{j\ge1}(1-2.2/(\pi^2j^2))^{-2}<2
+\]
+by the product for $\sinh$, bounding the logarithms by
+$-\log(1-t)\le t/(1-t)$.
+
+For $M=512$ use $\theta_j=(2j+1)\pi/M$ and the rule
+\[
+  \int_0^1 f(x)\,\dd x=
+  \frac1M\sum_{j=0}^{M-1} f(\cos\theta_j)
+         \left(1+2\sum_{k=1}^{M/4-1}
+                 \frac{\cos(2k\theta_j)}{1-4k^2}\right)
+         +E,\qquad |E|<10^{-50}.
+\]
+Indeed for modes $\cos(2k\theta)$ of frequency less than $M/2$
+it is exact by discrete orthogonality and integration against
+$\sin\theta$ on $[0,\pi/2]$. The weights have absolute sum
+at most two, and the complex Fourier coefficients are at most
+$1000e^{-|j|/2}$ by vertical translation. Thus
+$|E|\le10^5 e^{-M/4}<10^{-50}$. The program exploits the
+symmetries and evaluates the rule with real balls, after
+245 bisections for $R$.
+
+The normalized series $F(Z)/F(0)=\sum f_j Z^j$ from
+Section~\ref{sec:fisher} has
+\[
+ f_0=1,\quad f_1=\frac{\sqrt3\Gamma(3/4)}{4\Gamma(1/4)},
+ \qquad f_{j+2}=\frac{3(2j+1)f_j}{64(j+2)(j+1)} .
+\]
+At $|Z|\le11$ the parity ratios for the tail and its derivative
+are less than $1/10$ from index $240$ onwards. The code checks
+the first omitted term in each parity, and encloses the errors
+of both quantities by $10^{-84}$. For the approximate point $z$
+and the approximate normalized derivative $D_0$, it then verifies
+\[
+ \left|\frac{F(z)}{F(0)D_0}\right|<10^{-56},\qquad
+ \max_{|w-z|\le10^{-55}}
+         \left|1-\frac{F'(w)}{F(0)D_0}\right|<1/2.
+\]
+The contraction principle and the strip theorem identify $z_*$.
+The resulting enclosures, truncated to the displayed common digits, are
+\begin{align*}
+  V&=0.00890879881739624480\ldots,&
+  V_1&=0.00481161554345680988\ldots,\\
+  x_*&=6.89401213555388623\ldots,&
+  y_*&=7.40415182007726656\ldots .
+\end{align*}
+The full balls give the digits stated in
+Theorem~\ref{th:integer}, \eqref{eq:round-coefficient} and $|A_\diamond-0.19059654089700|<10^{-14}$.
+
+\paragraph{Numerical diagnostics.}
+We estimate $D\simeq-4.92826578845$ by differentiating the
+real Pearcey zeros, fitting the tails in the label and using
+the finite parts of [G]. At each positive zero $w(Z)$, set
+$p=w'$. The field equation and heat equation give
+\[
+  p'=-3w/64-3Zp/32-2p^3 .
+\]
+Thus by the energy identity, for $j\ge5$ the coefficient of
+$Z^j$ in $\log\cG$ is $4/j$ times the sum over the zeros of
+the coefficients of $Z^{j-1}$ in $p^2$. After removing the
+two nearest zeros, the regular log is analytic on the strip.
+The substitution $Z=(4Y/\pi)\operatorname{arctanh} t$,
+$Y=9.24<y_\diamond$, permits Taylor evaluation in the unit
+disk. As a diagnostic, the script \texttt{constant\_term.py}
+also sums directly in the original variable. At degree 192
+with 128 labels the two estimates agree within $2\cdot10^{-13}$.
+They share the same fitted tails, so this is not an error bound.
+The script \texttt{correction.py} uses \eqref{eq:rate-coeff} and
+\eqref{eq:rate-velcorr} to estimate two further coefficients of
+\eqref{eq:expanded},
+\[
+     E_0\simeq1.65940493,\qquad M_2\simeq-2.43799955-3.25617297i .
+\]
+The limits involve subtractions of divergent sums. Details and
+checks with different tail fits are in the accompanying notes.
+
+The comparison with the exact table of [M] uses a separate
+finite computation. The script \texttt{finite.py} evaluates
+the two averages by a complex polynomial remainder sequence
+and quadrature. For $4\le n\le64$ the floor of
+$\widehat S_n$ agrees numerically with $R_n$ in 51 of 61
+cases. It is one too small at
+$n=4,6,8,10,12,15,18,21,28,48$. The error
+inside the floor matters in small degrees. At $n=64$
+the estimate before taking the floor is $20.55639392\ldots$
+and the exact order is 20. The comparison is independent
+of the limiting constant $D$.
+
+\paragraph{Status.}
+This AI-assisted research preprint has not undergone peer review
+or formal verification. It uses the analytic estimates of [M]
+and [G] and the computer-assisted classification specified in
+Section~\ref{sec:critical}. The formula for $D$ is analytic.
+The interval computations in this section concern $A,B,C,E$
+and the endpoint $A_\diamond$.
+
+
+\begin{thebibliography}{99}
+\bibitem{BH}
+E. Br\'ezin and S. Hikami,
+\href{https://arxiv.org/abs/math-ph/9910005}{Characteristic
+polynomials of random matrices}, arXiv:math-ph/9910005.
+
+\bibitem{DLMF}
+NIST Digital Library of Mathematical Functions,
+\href{https://dlmf.nist.gov/18.15.v}{Section 18.15(v)}
+and \href{https://dlmf.nist.gov/18.16.v}{Section 18.16(v)}.
+
+\bibitem{GS}
+A. Guionnet and D. Shlyakhtenko,
+\href{https://arxiv.org/abs/1204.2182}{Free monotone transport},
+\emph{Invent. Math.} \textbf{197} (2014), 613--661.
+
+\bibitem{Kab}
+Z. Kabluchko,
+\href{https://doi.org/10.5802/ahl.227}{Lee--Yang zeroes of the
+Curie--Weiss ferromagnet, unitary Hermite polynomials, and the
+backward heat flow},
+\emph{Ann. Henri Lebesgue} \textbf{8} (2025), 1--34.
+
+\bibitem{Katkova} O. M. Katkova,
+\href{https://arxiv.org/abs/math/0505174}{Multiple positivity
+and the Riemann zeta-function}, arXiv:math/0505174 (2005).
+
+\bibitem{LHW} S. Li, T. Hu and D. Wang,
+\href{https://arxiv.org/abs/2612.00653}{Plancherel--Rotach
+asymptotics of unitary Hermite polynomials and distribution
+of Lee--Yang zeros of Curie--Weiss model}, arXiv:2612.00653 (2026).
+
+\bibitem{Sch}
+I. J. Schoenberg,
+\href{https://doi.org/10.2307/1970073}{On the zeros of the
+generating functions of multiply positive sequences and functions},
+\emph{Ann. of Math.} \textbf{62} (1955), 447--471.
+
+\bibitem{Schubr15}
+S. Schubr,
+\href{https://doi.org/10.5281/zenodo.25639132}{Two clusters
+suffice for Sokal's minimal collision angle conjecture},
+Luminary Research Archive, LO-2026-0682, edition 15,
+25 December 2026.
+
+\bibitem{SZ}
+M. Shamis and O. Zeitouni,
+\href{https://doi.org/10.1007/s10955-017-1812-0}{The Curie--Weiss model
+with complex temperature: phase transitions},
+\emph{J. Stat. Phys.} \textbf{172} (2018), 569--591.
+
+\bibitem{Pos}
+\href{https://github.com/mathinfty/binomial-discriminant/blob/c79191b747511775dcb8e4ac553193c75d0ec406/positivity.pdf}{\emph{Positivity of the reduced binomial discriminant}},
+companion preprint with Lean sources, 2026, revision
+\texttt{c79191b}.
+
+\bibitem{Sokal}
+A. D. Sokal,
+\href{https://semflajolet.math.cnrs.fr/wp-content/uploads/2022/03/Sokal-slides-IHP.pdf}{\emph{Coefficientwise total positivity
+(via continued fractions) for some Hankel matrices of combinatorial
+polynomials}},
+S\'eminaire Philippe Flajolet, 5 June 2014, slides 32--34.
+
+\bibitem[M]{Minors}
+\href{https://github.com/mathinfty/binomial-discriminant-minors/blob/8f635a44edcddf79d7cfd4d9332a8cdb50dbbc5b/minors.pdf}{\emph{The order of total positivity of the reduced binomial discriminant}}, companion preprint, 2026, revision \texttt{8f635a4}.
+
+\bibitem[C]{Curv}
+\href{https://github.com/mathinfty/binomial-discriminant-curvature/blob/c8cdd1d6ff77230d5b80e1e3f2690686cfb43259/curvature.pdf}{\emph{The smallest log-concavity gap of the reduced binomial discriminant}}, companion preprint, 2026, revision \texttt{c8cdd1d}.
+
+\bibitem[G]{Divisor}
+\href{https://github.com/mathinfty/pearcey-collision-divisor/blob/bfcb5c521cd32cafbe094ec9c91424851d33dd06/critical.pdf}{\emph{Critical asymptotics of the reduced binomial discriminant and the Pearcey collision divisor}}, companion preprint, 2026, revision \texttt{bfcb5c5}.
+
+\bibitem[L]{Levels}
+\href{https://github.com/mathinfty/pearcey-collision-levels/blob/4c0ba0b2f6bbeca38ee3978112d391b91ef84442/levels.pdf}{\emph{The first two collision levels of the quartic Fourier integral}}, companion preprint, 2026, revision \texttt{4c0ba0b}.
+
+\end{thebibliography}
+\end{document}
